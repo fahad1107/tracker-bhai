@@ -98,6 +98,21 @@
   .f3{transform:rotateY(180deg) translateZ(27px)} .f4{transform:rotateY(270deg) translateZ(27px)}
   .f5{transform:rotateX(90deg) translateZ(27px)} .f6{transform:rotateX(-90deg) translateZ(27px)}
   @keyframes spin{to{transform:rotateX(-18deg) rotateY(360deg)}}
+
+  .stage{padding:20px 10px}
+  .float-wrap{width:min(520px,94vw);transform-style:preserve-3d;transition:transform .35s ease-out}
+  .dash-head{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:22px;padding:16px 20px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:translateZ(30px)}
+  .dash-head img{width:44px;height:44px;border-radius:13px}.dash-head b{font-size:20px}.dash-head small{display:block;color:#4b6b58;font-weight:600}
+  .big-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .big-card{border-radius:26px;padding:26px 22px;color:#fff;box-shadow:0 34px 64px rgba(0,0,0,.5);animation:floaty 6s ease-in-out infinite}
+  .big-card:nth-child(2){animation-delay:-1.5s;transform:translateY(14px)} .big-card:nth-child(3){animation-delay:-3s}
+  .big-card:nth-child(4){animation-delay:-4.5s;transform:translateY(14px)}
+  .big-card .ic{font-size:34px}.big-card b{display:block;font-size:26px;margin-top:10px}.big-card small{opacity:.9;font-weight:700;font-size:15px}
+  .cod-card{margin-top:30px;background:linear-gradient(135deg,#fff,#dcfce7);color:var(--ink);border-radius:24px;padding:20px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 34px 64px rgba(0,0,0,.5);animation:floaty 7s ease-in-out infinite}
+  .cod-card .ic{font-size:32px}.cod-card b{font-size:19px}.cod-card small{display:block;color:#4b6b58;font-weight:700;margin-top:3px}
+  .cod-card .sample{margin-left:auto;background:#fef3c7;color:#92400e;font-size:11px;font-weight:900;padding:5px 10px;border-radius:99px}
+  .float-wrap .alert{margin-top:16px;text-align:center;font-size:15px;padding:15px}
+  @media(max-width:640px){.big-cards{gap:12px}.big-card{padding:20px 16px;border-radius:22px}.big-card b{font-size:21px}.big-card .ic{font-size:28px}.cod-card b{font-size:16px}.dash-head b{font-size:17px}}
   .marquee{overflow:hidden;padding:26px 0 8px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
   .track{display:flex;gap:16px;width:max-content;animation:scroll 26s linear infinite}
   .badge{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid rgba(255,255,255,.14);
@@ -246,35 +261,16 @@
   </div>
 
   <div class="stage" id="stage">
-    <div class="phone-wrap" id="phoneWrap">
-      <div class="cube-scene"><div class="cube">
-        <div class="face f1">📦</div><div class="face f2">🚚</div><div class="face f3">💵</div>
-        <div class="face f4">↩️</div><div class="face f5">🔔</div><div class="face f6">✓</div>
-      </div></div>
-      <div class="chip chip1">🔔<span>Problem order<small>Customer ghar par nahi</small></span></div>
-      <div class="chip chip2">💵<span>COD hisaab<small>Aana hai · Aa gaya · Ruka hua</small></span></div>
-      <div class="chip chip3">↩️<span>Return alert<small>Waqt par pata chal gaya</small></span></div>
-      <div class="phone"><div class="screen">
-        <div class="notch"></div>
-        <div class="scr-head">
-          <img src="logo.webp" alt="">
-          <div><b>Tracker Bhai</b><small>Aapki shop ka dashboard</small></div>
-          <span class="live"><i></i>Live</span>
-        </div>
-        <div class="cards">
-          <div class="card c1"><span class="ic">✅</span><b>Delivered</b><small>Pohanch gaya</small></div>
-          <div class="card c2"><span class="ic">🕐</span><b>Pending</b><small>Raste mein hai</small></div>
-          <div class="card c3"><span class="ic">↩️</span><b>Return</b><small>Wapis aa raha hai</small></div>
-          <div class="card c4"><span class="ic">⚠️</span><b>Problem</b><small>Check karo</small></div>
-        </div>
-        <div class="alert">🚨 CHECK NOW — problem orders par nazar rakho</div>
-        <div class="row"><span class="dot" style="background:#dcfce7">📦</span>
-          <span>Har order ek jagah<small>Customer · Mobile · Address</small></span><span class="ok">✓</span></div>
-        <div class="row"><span class="dot" style="background:#fef3c7">💬</span>
-          <span>WhatsApp update<small>Tracking link customer ko</small></span><span class="ok">✓</span></div>
-        <div class="row"><span class="dot" style="background:#dbeafe">📊</span>
-          <span>Monthly report<small>PDF download</small></span><span class="ok">✓</span></div>
-      </div></div>
+    <div class="float-wrap" id="phoneWrap">
+      <div class="dash-head"><img src="logo.webp" alt=""><div><b>Tracker Bhai</b><small>Aapki shop ka dashboard</small></div><span class="live"><i></i>Live</span></div>
+      <div class="big-cards">
+        <div class="big-card c1"><span class="ic">✅</span><b>Delivered</b><small>Pohanch gaya</small></div>
+        <div class="big-card c2"><span class="ic">🕐</span><b>Pending</b><small>Raste mein hai</small></div>
+        <div class="big-card c3"><span class="ic">↩️</span><b>Return</b><small>Wapis aa raha hai</small></div>
+        <div class="big-card c4"><span class="ic">⚠️</span><b>Problem</b><small>Check karo</small></div>
+      </div>
+      <div class="cod-card"><span class="ic">💵</span><div><b>COD hisaab — Rs mein saaf</b><small>Aana hai · Aa gaya · Ruka hua</small></div><span class="sample">Sample</span></div>
+      <div class="alert">🚨 CHECK NOW — problem orders par nazar rakho</div>
     </div>
   </div>
 </header>
