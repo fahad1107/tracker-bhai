@@ -1,6 +1,7 @@
 # Tracker Bhai
 > Tracker Bhai Pakistan ke online COD sellers ke liye courier tracking app hai. Leopards, TCS, PostEx, M&P, Trax, BlueEx aur Call Courier ke orders, returns, problem alerts aur COD hisaab ek hi mobile dashboard par. Founder Fahad hai, app Made in Germany hai, Built for Pakistan, launch January 2027. Plans: Basic Rs 5,000/month, Pro Rs 8,000/month, Premium Rs 10,000/month. 7 din free trial, setup hum kar ke dete hain. Urdu aur English.
 - Website: https://trackerbhai.site/
+- Free COD tools (return cost calculator, browser-only CSV return report, risky order check): https://trackerbhai.site/tools.html
 - Blogs: https://trackerbhai.site/blogs.html
 - Blog: https://blog.trackerbhai.site/
 - Facebook: https://www.facebook.com/profile.php?id=61598093545691
