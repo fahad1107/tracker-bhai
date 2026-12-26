@@ -271,6 +271,43 @@
   .plan .for{color:#9fd8b8;font-weight:700;font-size:14px;line-height:1.5}
   @media(max-width:900px){.video-grid{grid-template-columns:1fr}.video-copy h2,.video-copy .lead{text-align:center}.video-copy .lead{margin-inline:auto}.plans{grid-template-columns:1fr}.plan.all{transform:none}.orbit-stage{min-height:420px}}
   @media(max-width:480px){.plat{width:84px;height:84px;border-radius:24px;font-size:11.5px}.plat svg{width:34px;height:34px}.core{width:128px;height:128px;border-radius:34px}.orbit-stage{min-height:370px}}
+
+  /* Status orbit — Delivered/Pending/Return/Problem, platform-orbit style */
+  .status-stage{perspective:1100px;display:grid;place-items:center;min-height:500px;position:relative;padding:10px 0 34px}
+  .status-orbit{position:relative;width:min(460px,92vw);aspect-ratio:1;transform-style:preserve-3d;animation:statusTilt 9s ease-in-out infinite}
+  @keyframes statusTilt{0%,100%{transform:rotateX(5deg) rotateY(-6deg)}50%{transform:rotateX(-3deg) rotateY(6deg)}}
+  @keyframes floatyZ{0%,100%{transform:translateZ(52px) translateY(0)}50%{transform:translateZ(52px) translateY(-16px)}}
+  @keyframes floatyChip{0%,100%{transform:translateZ(64px) translateY(0)}50%{transform:translateZ(64px) translateY(-10px)}}
+  @keyframes floatyCore{0%,100%{transform:translate(-50%,-50%) translateZ(70px) translateY(0)}50%{transform:translate(-50%,-50%) translateZ(70px) translateY(-14px)}}
+  .stat{position:absolute;width:128px;height:128px;border-radius:34px;display:grid;place-items:center;text-align:center;color:#fff;box-shadow:0 34px 64px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.35);animation:floatyZ 6s ease-in-out infinite;padding:12px}
+  .stat .ic{font-size:36px;display:block;line-height:1}
+  .stat b{display:block;font-size:19px;margin-top:7px}
+  .stat small{opacity:.92;font-weight:700;font-size:12.5px}
+  .stat.s-del{left:-2%;top:7%;background:linear-gradient(145deg,#22c55e,#065f3f)}
+  .stat.s-pen{right:-2%;top:7%;background:linear-gradient(145deg,#fbbf24,#b45309);animation-delay:-1.5s}
+  .stat.s-ret{left:-2%;bottom:7%;background:linear-gradient(145deg,#f87171,#991b1b);animation-delay:-3s}
+  .stat.s-pro{right:-2%;bottom:7%;background:linear-gradient(145deg,#38bdf8,#155e9c);animation-delay:-4.5s}
+  .status-core{width:176px;height:176px;border-radius:46px;animation:floatyCore 5s ease-in-out infinite}
+  .status-core img{width:62px;height:62px}
+  .status-core b{font-size:18px}
+  .status-core small{display:block;line-height:1.45}
+  .logo-chip{position:absolute;z-index:6;background:rgba(255,255,255,.96);border-radius:12px;height:36px;min-width:62px;padding:5px 10px;display:grid;place-items:center;box-shadow:0 16px 34px rgba(0,0,0,.42);animation:floatyChip 7s ease-in-out infinite}
+  .logo-chip img{height:24px;width:auto;max-width:78px;object-fit:contain;display:block}
+  .lc1{left:50%;top:-1%;margin-left:-38px}
+  .lc2{right:29%;top:12%;animation-delay:-1s}
+  .lc3{right:-1%;top:50%;margin-top:-18px;animation-delay:-2s}
+  .lc4{right:29%;bottom:12%;animation-delay:-3s}
+  .lc5{left:50%;bottom:-1%;margin-left:-38px;animation-delay:-4s}
+  .lc6{left:29%;bottom:12%;animation-delay:-5s}
+  .lc7{left:-1%;top:50%;margin-top:-18px;animation-delay:-6s}
+  .lc8{left:29%;top:12%;animation-delay:-2.5s}
+  .status-alert{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:#fff1f2;color:#9f1239;border:1.5px solid #fda4af;font-weight:900;font-size:13.5px;padding:11px 20px;border-radius:99px;box-shadow:0 20px 44px rgba(0,0,0,.4);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:480px){.status-stage{min-height:400px;overflow:visible}.status-orbit{width:min(340px,86vw)}.stat.s-del,.stat.s-ret{left:0}.stat.s-pen,.stat.s-pro{right:0}.lc3{right:0}.lc7{left:0}.stat{width:102px;height:102px;border-radius:28px;padding:9px}.stat .ic{font-size:29px}.stat b{font-size:16px}.stat small{font-size:11px}.status-core{width:140px;height:140px;border-radius:38px}.status-core img{width:48px;height:48px}.status-core b{font-size:15px}.logo-chip{height:30px;min-width:50px;padding:4px 7px;border-radius:10px}.logo-chip img{height:19px;max-width:58px}.lc2,.lc4{right:24%}.lc6,.lc8{left:24%}.status-alert{font-size:12px;padding:10px 14px}}
+  /* Footer courier names — one line marquee */
+  .footer-marquee{overflow:hidden;margin:26px auto 4px;max-width:1100px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .footer-track{display:flex;width:max-content;animation:footerScroll 70s linear infinite}
+  .footer-track span{white-space:nowrap;font-size:13.5px;font-weight:700;color:#8fc7a8;padding-right:14px}
+  @keyframes footerScroll{to{transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -303,33 +340,26 @@
     <div class="trust"><span>✓ 7 din free trial</span><span>✓ Urdu + English</span><span>✓ Setup hum karenge</span><span>✓ Android app</span></div>
   </div>
 
-  <div class="stage" id="stage">
-    <div class="float-wrap" id="phoneWrap">
-      <div class="dash-head"><img src="logo.webp" alt=""><div><b>Tracker Bhai</b><small>Aapki shop ka dashboard</small></div><span class="live"><i></i>Live</span></div>
-      <div class="big-cards">
-        <div class="big-card c1"><span class="ic">✅</span><b>Delivered</b><small>Pohanch gaya</small></div>
-        <div class="big-card c2"><span class="ic">🕐</span><b>Pending</b><small>Raste mein hai</small></div>
-        <div class="big-card c3"><span class="ic">↩️</span><b>Return</b><small>Wapis aa raha hai</small></div>
-        <div class="big-card c4"><span class="ic">⚠️</span><b>Problem</b><small>Check karo</small></div>
-      </div>
-      <div class="cod-card"><span class="ic">💵</span><div><b>COD hisaab — Rs mein saaf</b><small>Aana hai · Aa gaya · Ruka hua</small></div><span class="sample">Sample</span></div>
-      <div class="alert">🚨 CHECK NOW — problem orders par nazar rakho</div>
+  <div class="stage status-stage" id="stage">
+    <div class="float-wrap status-orbit" id="phoneWrap" aria-label="Delivered, Pending, Return aur Problem orders ek dashboard par">
+      <div class="ring"></div><div class="ring r2"></div>
+      <div class="core status-core"><div><img src="logo.webp" alt="Tracker Bhai"><b>Tracker Bhai</b><small>Aapki shop ka dashboard<br>COD hisaab — Rs mein saaf</small></div></div>
+      <div class="stat s-del"><div><span class="ic">✅</span><b>Delivered</b><small>Pohanch gaya</small></div></div>
+      <div class="stat s-pen"><div><span class="ic">🕐</span><b>Pending</b><small>Raste mein hai</small></div></div>
+      <div class="stat s-ret"><div><span class="ic">↩️</span><b>Return</b><small>Wapis aa raha hai</small></div></div>
+      <div class="stat s-pro"><div><span class="ic">⚠️</span><b>Problem</b><small>Check karo</small></div></div>
+      <span class="logo-chip lc1"><img src="logos/leopards.png" alt="Leopards" title="Leopards"></span>
+      <span class="logo-chip lc2"><img src="logos/tcs.png" alt="TCS" title="TCS"></span>
+      <span class="logo-chip lc3"><img src="logos/postex.png" alt="PostEx" title="PostEx"></span>
+      <span class="logo-chip lc4"><img src="logos/mnp.png" alt="M&amp;P" title="M&amp;P"></span>
+      <span class="logo-chip lc5"><img src="logos/trax.png" alt="Trax" title="Trax"></span>
+      <span class="logo-chip lc6"><img src="logos/blueex.png" alt="BlueEx" title="BlueEx"></span>
+      <span class="logo-chip lc7"><img src="logos/callcourier.png" alt="Call Courier" title="Call Courier"></span>
+      <span class="logo-chip lc8"><img src="logos/runcourier.svg" alt="Run Courier" title="Run Courier"></span>
     </div>
+    <div class="status-alert">🚨 CHECK NOW — problem orders dekho</div>
   </div>
 </header>
-
-<div class="marquee"><div class="track" id="track">
-  <span class="badge"><img src="logos/leopards.png" alt="Leopards" title="Leopards"></span>
-  <span class="badge"><img src="logos/tcs.png" alt="TCS" title="TCS"></span>
-  <span class="badge"><img src="logos/postex.png" alt="PostEx" title="PostEx"></span>
-  <span class="badge"><img src="logos/mnp.png" alt="M&amp;P" title="M&amp;P"></span>
-  <span class="badge"><img src="logos/trax.png" alt="Trax" title="Trax"></span>
-  <span class="badge"><img src="logos/blueex.png" alt="BlueEx" title="BlueEx"></span>
-  <span class="badge"><img src="logos/callcourier.png" alt="Call Courier" title="Call Courier"></span>
-  <span class="badge"><img src="logos/runcourier.svg" alt="Run Courier" title="Run Courier"></span>
-</div></div>
-
-<p class="courier-line">Leopards, TCS, PostEx, Trax, BlueEx, M&amp;P, Call Courier, Run Courier, InstaWorld, DEX (Daraz Express), BarqRaftar, Flaship, FulfillKaro, ShipNOC, ShipKartex, Zoom Courier, Smart Courier, Argo Courier, ZM Express, Daewoo FastEx, Pakistan Post, Rider, Swyft Logistics, Tranzo, CouriersNext, DigiDokaan, Dastaq, Alfa Courier, Next Step, Oshi Courier, Smartlane, Stallion, XPS World Wide Express, BarqXpress, Asan Express, Lume Courier, Deshi Express (Bridge), Rocket Courier, Logikea, Bouraq COD, Fardar Express, eCourier, MXC, PentaExpress, Fly Courier, Dakia, Camel Courier, DoDeliver, Active Courier, RS Courier, Swift Post, Shaheen Delivery, TSC Courier, Same Day Delivery, AH&amp;L Logistics, Lama Logistics, RadEx Logistics, City Courier, CityLine Couriers, CourierX, Speedaf Express, NK Fulfilment, Trust Courier Logistic, Dot Express, Bykea Delivery aur QWQER Pakistan — 66 courier companies, sab ke orders, returns aur COD hisaab ek hi dashboard par.</p>
 
 <section id="features">
   <h2 class="reveal">Aapka masla, <span class="hl">hamari zimmedari</span></h2>
@@ -423,9 +453,9 @@
   <h2 class="reveal">Aksar poochay janay walay <span class="hl">sawal</span></h2>
   <p class="lead reveal">Tracker Bhai ke baray mein aam sawal aur un ke jawab.</p>
   <div class="faq">
-    <details><summary>Tracker Bhai kya hai?</summary><p>Tracker Bhai Pakistan ke online COD sellers ke liye courier tracking app hai — Leopards, TCS, PostEx, Trax, BlueEx, M&P, Call Courier, Run Courier, InstaWorld, DEX (Daraz Express), BarqRaftar, Flaship, FulfillKaro, ShipNOC, ShipKartex, Zoom Courier, Smart Courier, Argo Courier, ZM Express, Daewoo FastEx, Pakistan Post, Rider, Swyft Logistics, Tranzo, CouriersNext, DigiDokaan, Dastaq, Alfa Courier, Next Step, Oshi Courier, Smartlane, Stallion, XPS World Wide Express, BarqXpress, Asan Express, Lume Courier, Deshi Express (Bridge), Rocket Courier, Logikea, Bouraq COD, Fardar Express, eCourier, MXC, PentaExpress, Fly Courier, Dakia, Camel Courier, DoDeliver, Active Courier, RS Courier, Swift Post, Shaheen Delivery, TSC Courier, Same Day Delivery, AH&L Logistics, Lama Logistics, RadEx Logistics, City Courier, CityLine Couriers, CourierX, Speedaf Express, NK Fulfilment, Trust Courier Logistic, Dot Express, Bykea Delivery aur QWQER Pakistan ke orders, returns, problem alerts aur COD hisaab ek mobile dashboard par.</p></details>
+    <details><summary>Tracker Bhai kya hai?</summary><p>Tracker Bhai Pakistan ke online COD sellers ke liye courier tracking app hai — 66 courier companies ke orders, returns, problem alerts aur COD hisaab ek mobile dashboard par.</p></details>
     <details><summary>Tracker Bhai kis ne banaya?</summary><p>Founder Fahad hai. App Made in Germany hai, Pakistani sellers ke maslo ke liye bani hai.</p></details>
-    <details><summary>Kaun si courier companies hain?</summary><p>66 courier companies: Leopards, TCS, PostEx, Trax, BlueEx, M&P, Call Courier, Run Courier, InstaWorld, DEX (Daraz Express), BarqRaftar, Flaship, FulfillKaro, ShipNOC, ShipKartex, Zoom Courier, Smart Courier, Argo Courier, ZM Express, Daewoo FastEx, Pakistan Post, Rider, Swyft Logistics, Tranzo, CouriersNext, DigiDokaan, Dastaq, Alfa Courier, Next Step, Oshi Courier, Smartlane, Stallion, XPS World Wide Express, BarqXpress, Asan Express, Lume Courier, Deshi Express (Bridge), Rocket Courier, Logikea, Bouraq COD, Fardar Express, eCourier, MXC, PentaExpress, Fly Courier, Dakia, Camel Courier, DoDeliver, Active Courier, RS Courier, Swift Post, Shaheen Delivery, TSC Courier, Same Day Delivery, AH&L Logistics, Lama Logistics, RadEx Logistics, City Courier, CityLine Couriers, CourierX, Speedaf Express, NK Fulfilment, Trust Courier Logistic, Dot Express, Bykea Delivery aur QWQER Pakistan. Jin companies ki public API docs nahi, un ka setup client ke account/API docs par check hota hai — fake success nahi dikhaya jata.</p></details>
+    <details><summary>Kaun si courier companies hain?</summary><p>Pakistan ki 66 courier companies — saari list page ke footer mein ek line mein di gayi hai. Jin companies ki public API docs nahi, un ka setup client ke account/API docs par check hota hai — fake success nahi dikhaya jata.</p></details>
     <details><summary>Qeemat kya hai?</summary><p>Teen packages hain: Video Only Rs 3,000/month, COD Only Rs 5,000/month unlimited orders ke saath, aur All-in-One Rs 8,000/month jisme COD aur video posting dono included hain.</p></details>
     <details><summary>Ek video sab platforms par kaise post hogi?</summary><p>App mein Post a video kholo, video upload karo, caption, 5 hashtags aur city likho. Facebook connect karne par aap ke Pages show honge — Page select karo, platforms choose karo aur ek click mein Facebook, YouTube, Instagram aur TikTok par post ya schedule kar do. Har platform ke rules ke mutabiq posting hoti hai.</p></details>
     <details><summary>Free trial hai?</summary><p>Haan, 7 din free trial. Setup hum kar ke dete hain, aap ko sirf apna courier account dena hai.</p></details>
@@ -462,13 +492,13 @@
      &nbsp;·&nbsp; <a href="https://whatsapp.com/channel/0029Vb9krPW0G0Xd2vXblh1l" style="color:#4ade80;font-weight:700">WhatsApp Channel join karo</a>
      &nbsp;·&nbsp; <a href="https://tracker-bhai.blogspot.com/" style="color:#4ade80;font-weight:700">Blog parho</a>
      &nbsp;·&nbsp; <a href="https://www.trackerbhai.site" style="color:#4ade80;font-weight:700">Client Login</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#4ade80;font-weight:700">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html" style="color:#4ade80;font-weight:700">Terms</a></p>
+  <div class="footer-marquee" aria-label="66 courier companies"><div class="footer-track"><span>Leopards • TCS • PostEx • Trax • BlueEx • M&amp;P • Call Courier • Run Courier • InstaWorld • DEX (Daraz Express) • BarqRaftar • Flaship • FulfillKaro • ShipNOC • ShipKartex • Zoom Courier • Smart Courier • Argo Courier • ZM Express • Daewoo FastEx • Pakistan Post • Rider • Swyft Logistics • Tranzo • CouriersNext • DigiDokaan • Dastaq • Alfa Courier • Next Step • Oshi Courier • Smartlane • Stallion • XPS World Wide Express • BarqXpress • Asan Express • Lume Courier • Deshi Express (Bridge) • Rocket Courier • Logikea • Bouraq COD • Fardar Express • eCourier • MXC • PentaExpress • Fly Courier • Dakia • Camel Courier • DoDeliver • Active Courier • RS Courier • Swift Post • Shaheen Delivery • TSC Courier • Same Day Delivery • AH&amp;L Logistics • Lama Logistics • RadEx Logistics • City Courier • CityLine Couriers • CourierX • Speedaf Express • NK Fulfilment • Trust Courier Logistic • Dot Express • Bykea Delivery • QWQER Pakistan — 66 courier companies, sab ke orders, returns aur COD hisaab ek hi dashboard par. • </span><span aria-hidden="true">Leopards • TCS • PostEx • Trax • BlueEx • M&amp;P • Call Courier • Run Courier • InstaWorld • DEX (Daraz Express) • BarqRaftar • Flaship • FulfillKaro • ShipNOC • ShipKartex • Zoom Courier • Smart Courier • Argo Courier • ZM Express • Daewoo FastEx • Pakistan Post • Rider • Swyft Logistics • Tranzo • CouriersNext • DigiDokaan • Dastaq • Alfa Courier • Next Step • Oshi Courier • Smartlane • Stallion • XPS World Wide Express • BarqXpress • Asan Express • Lume Courier • Deshi Express (Bridge) • Rocket Courier • Logikea • Bouraq COD • Fardar Express • eCourier • MXC • PentaExpress • Fly Courier • Dakia • Camel Courier • DoDeliver • Active Courier • RS Courier • Swift Post • Shaheen Delivery • TSC Courier • Same Day Delivery • AH&amp;L Logistics • Lama Logistics • RadEx Logistics • City Courier • CityLine Couriers • CourierX • Speedaf Express • NK Fulfilment • Trust Courier Logistic • Dot Express • Bykea Delivery • QWQER Pakistan — 66 courier companies, sab ke orders, returns aur COD hisaab ek hi dashboard par. • </span></div></div>
   <p style="margin-top:16px;font-size:13px">© 2026 Tracker Bhai</p>
 </footer>
 
 <a class="wa-float" href="https://wa.me/4917660019583" aria-label="WhatsApp">💬</a>
 
 <script>
-  const t=document.getElementById('track'); t.innerHTML+=t.innerHTML;
   const stage=document.getElementById('stage'), wrap=document.getElementById('phoneWrap');
   stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect();
     const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
