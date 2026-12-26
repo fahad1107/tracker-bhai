@@ -17,350 +17,528 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Tracker Bhai","url":"https://trackerbhai.site/","logo":"https://trackerbhai.site/logo.webp","sameAs":["https://www.facebook.com/profile.php?id=61598093545691","https://whatsapp.com/channel/0029Vb9krPW0G0Xd2vXblh1l","https://blog.trackerbhai.site/","https://www.instagram.com/trackerbhai.pk/","https://www.tiktok.com/@trackerbhai.pk"]},{"@type":"WebSite","name":"Tracker Bhai","url":"https://trackerbhai.site/","inLanguage":"en"},{"@type":"SoftwareApplication","name":"Tracker Bhai","applicationCategory":"BusinessApplication","operatingSystem":"Android","url":"https://trackerbhai.site/","downloadUrl":"https://www.trackerbhai.site/downloads/tracker-bhai.apk","description":"A premium dashboard for online sellers in Pakistan: 66 courier companies, COD orders, returns, problem alerts, clear COD accounts, and one-click video posting to Facebook, YouTube, Instagram and TikTok.","offers":[{"@type":"Offer","name":"Video Only","price":"3000","priceCurrency":"PKR"},{"@type":"Offer","name":"COD Only","price":"5000","priceCurrency":"PKR"},{"@type":"Offer","name":"All-in-One","price":"8000","priceCurrency":"PKR"}]}]}</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#04150e;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--text:#f4fff8;--muted:#b9d8c6;--green:#22c55e;--deep:#0b7a43;--gold:#f5b301}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -5%,rgba(34,197,94,.28),transparent 60%),radial-gradient(900px 550px at -10% 35%,rgba(245,179,1,.14),transparent 55%),linear-gradient(180deg,#06231a,#04150e 45%,#03100b);color:var(--text);overflow-x:hidden}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--gold));z-index:60}
-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:14px 20px;background:rgba(4,21,14,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header img{width:44px;height:44px;border-radius:12px}
-.brand-link{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;cursor:pointer}
-.brand{font-size:22px;font-weight:900;letter-spacing:-.4px}.brand span{color:var(--green)}
-header nav{margin-left:auto;display:flex;gap:10px;align-items:center}
-header nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px}
-.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px;transition:transform .25s}
-.btn:hover{transform:translateY(-2px)}
-.btn-wa{background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;box-shadow:0 14px 34px rgba(37,211,102,.35)}
-.btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--panel)}
-.btn-gold{background:linear-gradient(135deg,#ffc61a,#f59e0b);color:#231a00;box-shadow:0 14px 34px rgba(245,179,1,.3)}
-main{max-width:1120px;margin:0 auto;padding:0 20px}
-section{padding:84px 0}
-.eyebrow{display:inline-block;padding:7px 14px;border:1px solid rgba(34,197,94,.45);border-radius:999px;color:#86efac;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:rgba(34,197,94,.1)}
-h1{font-size:clamp(40px,6.4vw,74px);line-height:1.04;font-weight:950;letter-spacing:-1.5px;margin:22px 0 18px}
-h1 .grad{background:linear-gradient(92deg,#4ade80,#a3e635 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(30px,4.6vw,50px);line-height:1.1;font-weight:950;letter-spacing:-1px;margin:18px 0 14px}
-.lead{color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.65;max-width:680px}
-.hero{text-align:center;padding-top:70px}
-.hero .lead{margin:0 auto}
-.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.hero-note{margin-top:16px;color:var(--muted);font-size:14px}
-.stage{position:relative;height:520px;margin-top:44px;perspective:1200px}
-.ring{position:absolute;left:50%;top:50%;border:2px dashed rgba(74,222,128,.35);border-radius:50%;transform:translate(-50%,-50%) rotateX(58deg)}
-.ring.r1{width:min(640px,92vw);height:min(640px,92vw)}
-.ring.r2{width:min(440px,68vw);height:min(440px,68vw);border-color:rgba(245,179,1,.4)}
-.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:210px;padding:26px 18px;text-align:center;border-radius:30px;background:linear-gradient(160deg,rgba(34,197,94,.32),rgba(6,35,26,.92));border:1px solid rgba(134,239,172,.45);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 60px rgba(34,197,94,.25);z-index:3}
-.core img{width:84px;height:84px;border-radius:22px}
-.core b{display:block;font-size:21px;margin-top:12px}
-.core small{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:5px}
-.tile{position:absolute;width:168px;padding:20px 14px;border-radius:24px;text-align:center;font-weight:900;font-size:19px;color:#fff;box-shadow:0 24px 50px rgba(0,0,0,.45);z-index:2;will-change:transform,opacity}
-.tile small{display:block;font-weight:600;font-size:13px;opacity:.92;margin-top:5px}
-.tile .ic{font-size:30px;display:block;margin-bottom:8px}
-.t-tl{left:2%;top:4%}.t-tr{right:2%;top:4%}.t-bl{left:2%;bottom:4%}.t-br{right:2%;bottom:4%}
-.green{background:linear-gradient(150deg,#16a34a,#065f46)}.orange{background:linear-gradient(150deg,#f59e0b,#b45309)}
-.red{background:linear-gradient(150deg,#ef4444,#991b1b)}.blue{background:linear-gradient(150deg,#0ea5e9,#1d4ed8)}
-.fb{background:linear-gradient(150deg,#1877f2,#0b4db3)}.yt{background:linear-gradient(150deg,#ff3b30,#b3001b)}
-.ig{background:linear-gradient(150deg,#f59e0b,#ec4899 55%,#8b5cf6)}.tt{background:linear-gradient(150deg,#2b2b33,#000)}
-.logo-chip{position:absolute;width:150px;height:92px;border-radius:20px;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:12px;box-shadow:0 22px 46px rgba(0,0,0,.45);z-index:2;will-change:transform,opacity}
-.logo-chip img{max-width:100%;max-height:100%;object-fit:contain}
-.c1{left:5%;top:5%}.c2{left:27%;top:0}.c3{right:27%;top:0}.c4{right:5%;top:5%}
-.c5{left:5%;bottom:5%}.c6{left:27%;bottom:0}.c7{right:27%;bottom:0}.c8{right:5%;bottom:5%}
-.alert-pill{max-width:640px;margin:6px auto 0;text-align:center;padding:16px 22px;border-radius:999px;background:rgba(239,68,68,.14);border:1px solid rgba(248,113,113,.5);color:#fecaca;font-weight:800}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:28px;backdrop-filter:blur(8px)}
-.card .ic{font-size:30px}.card h3{font-size:20px;margin:12px 0 8px}.card p{color:var(--muted);line-height:1.6;font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px}
-.step b.num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--deep));font-size:17px;margin-bottom:14px}
-.step h3{font-size:17px;margin-bottom:7px}.step p{color:var(--muted);font-size:14px;line-height:1.55}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;align-items:stretch}
-.plan{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column}
-.plan.best{border-color:rgba(245,179,1,.65);background:linear-gradient(170deg,rgba(245,179,1,.14),rgba(255,255,255,.05));box-shadow:0 26px 60px rgba(0,0,0,.4)}
-.plan .tag{align-self:flex-start;padding:5px 12px;border-radius:999px;background:rgba(34,197,94,.16);color:#86efac;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.plan.best .tag{background:rgba(245,179,1,.2);color:#fcd34d}
-.plan h3{font-size:23px;margin:16px 0 6px}
-.price{font-size:40px;font-weight:950;letter-spacing:-1px}.price small{font-size:15px;color:var(--muted);font-weight:700}
-.plan ul{list-style:none;margin:20px 0 26px;display:grid;gap:11px;color:var(--muted);font-size:15px}
-.plan li::before{content:"✓ ";color:var(--green);font-weight:900}
-.plan .btn{margin-top:auto;text-align:center}
-.install-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
-.install-card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:28px;padding:30px}
-.install-card .ic{font-size:34px}.install-card h3{font-size:26px;margin:12px 0 8px}.install-card>p{color:var(--muted);line-height:1.6}
-.install-steps{list-style:none;counter-reset:install-step;margin:24px 0;display:grid;gap:15px}
-.install-steps li{counter-increment:install-step;display:flex;gap:13px;align-items:flex-start;color:#eafff2;line-height:1.55}
-.install-steps li::before{content:counter(install-step);flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),var(--deep));font-weight:900}
-.install-note{color:var(--muted);font-size:14px;line-height:1.6;margin-top:16px}
-.blocked-box{margin-top:18px;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.55);border-radius:24px;padding:26px}
-.blocked-box h3{font-size:22px;margin-bottom:10px}.blocked-box p{color:#fde68a;line-height:1.65}
-.blocked-path{display:inline-block;margin:14px 0;padding:11px 15px;border-radius:14px;background:rgba(0,0,0,.28);color:#fff;font-weight:800;line-height:1.5}
-details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-top:12px}
-summary{font-weight:800;cursor:pointer;font-size:16px}
-details p{color:var(--muted);line-height:1.65;margin-top:10px;font-size:15px}
-.demo-video{text-align:center}
-.demo-video .lead{margin:0 auto}
-.video-frame{max-width:430px;margin:38px auto 0;padding:12px;border-radius:36px;background:linear-gradient(160deg,rgba(34,197,94,.28),rgba(255,255,255,.05));border:1px solid rgba(134,239,172,.45);box-shadow:0 34px 80px rgba(0,0,0,.5)}
-.video-frame video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:27px;background:#000}
-.demo-note{color:var(--muted);font-size:14px;margin-top:18px}
-.cta{text-align:center;background:linear-gradient(160deg,rgba(34,197,94,.2),rgba(255,255,255,.04));border:1px solid rgba(134,239,172,.4);border-radius:34px;padding:56px 28px}
-.cta .lead{margin:0 auto}
-footer{border-top:1px solid var(--line);padding:44px 20px 90px;text-align:center;color:var(--muted);font-size:14px;line-height:2}
-footer a{color:#86efac;font-weight:700;text-decoration:none}
-.marquee{overflow:hidden;white-space:nowrap;margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.marquee-track{display:inline-block;animation:marquee 55s linear infinite;font-weight:700;color:#d7f5e2}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.wa-float{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:linear-gradient(145deg,#25d366,#128c4a);display:grid;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 16px 36px rgba(37,211,102,.45);z-index:55}
-.reveal{opacity:0;transform:translateY(46px) rotateX(10deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:820px){
-  header nav a:not(.btn){display:none}
-  .stage{height:560px}
-  .tile{width:138px;font-size:16px;padding:16px 10px}
-  .logo-chip{width:104px;height:72px;padding:9px}
-  .c2,.c6{left:24%}.c3,.c7{right:24%}
-  .core{width:178px;padding:20px 14px}.core img{width:66px;height:66px}
-  .split,.steps,.plans,.install-grid{grid-template-columns:1fr}
-  section{padding:60px 0}
-}
-@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.reveal{transition:none;opacity:1;transform:none}}
+:root{--bg:#04150e;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--text:#f4fff8;--muted:#b9d8c6;--green:#22c55e;--gold:#f5b301}
+html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -5%,rgba(34,197,94,.28),transparent 60%),radial-gradient(900px 550px at -10% 35%,rgba(245,179,1,.13),transparent 55%),linear-gradient(180deg,#06231a,#04150e 45%,#03100b);color:var(--text);overflow-x:hidden;padding-bottom:76px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--gold));z-index:80}
+header{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:12px;padding:12px 20px;background:rgba(4,21,14,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header img{width:44px;height:44px;border-radius:12px}.brand-link{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.brand{font-size:22px;font-weight:900}.brand span{color:var(--green)}
+header nav{margin-left:auto;display:flex;gap:18px;align-items:center}header nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.menu-btn{display:none;margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;width:46px;height:46px;font-size:22px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px;transition:transform .25s}.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;box-shadow:0 14px 34px rgba(37,211,102,.35)}.btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--panel)}.btn-gold{background:linear-gradient(135deg,#ffc61a,#f59e0b);color:#231a00}
+main{max-width:1140px;margin:0 auto;padding:0 20px}section{padding:78px 0;scroll-margin-top:80px}
+.eyebrow{display:inline-block;padding:7px 14px;border:1px solid rgba(34,197,94,.45);border-radius:999px;color:#86efac;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:rgba(34,197,94,.1)}
+h1{font-size:clamp(38px,6.4vw,74px);line-height:1.04;font-weight:950;letter-spacing:-1.5px;margin:22px 0 18px}h1 .grad,h2 .grad{background:linear-gradient(92deg,#4ade80,#a3e635 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(29px,4.6vw,50px);line-height:1.1;font-weight:950;letter-spacing:-1px;margin:18px 0 14px}h3{font-size:20px;margin-bottom:8px}
+.lead{color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.65;max-width:700px}.center{text-align:center}.center .lead{margin:0 auto}
+.hero{text-align:center;padding-top:64px}.hero .lead{margin:0 auto}.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}.hero-note{margin-top:14px;color:var(--muted);font-size:14px}
+.stage{position:relative;height:540px;margin-top:40px;perspective:1200px}
+.phone{position:absolute;left:50%;top:50%;width:min(300px,76vw);transform:translate(-50%,-50%) rotateY(-18deg) rotateX(6deg);background:linear-gradient(165deg,#0d3524,#051b11);border:1px solid rgba(134,239,172,.5);border-radius:38px;padding:22px 18px;box-shadow:0 40px 90px rgba(0,0,0,.55);text-align:left;will-change:transform}
+.phone .notch{width:90px;height:6px;border-radius:99px;background:rgba(255,255,255,.25);margin:0 auto 16px}
+.phone h4{font-size:17px;margin-bottom:4px}.phone small{color:var(--muted)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.stat{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;padding:12px}.stat b{font-size:20px;display:block}.stat span{color:var(--muted);font-size:12px}
+.stat.g b{color:#4ade80}.stat.o b{color:#fbbf24}.stat.r b{color:#f87171}.stat.b b{color:#60a5fa}
+.phone .cod{margin-top:12px;background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.4);border-radius:16px;padding:12px}.phone .cod b{color:#86efac}
+.flow-card{position:absolute;background:rgba(8,38,25,.92);border:1px solid rgba(134,239,172,.35);border-radius:16px;padding:12px 14px;font-weight:800;font-size:14px;box-shadow:0 20px 44px rgba(0,0,0,.45);will-change:transform,opacity;max-width:210px}.flow-card small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.fc1{left:2%;top:8%}.fc2{right:2%;top:14%}.fc3{left:0;bottom:16%}.fc4{right:0;bottom:10%}.fc5{left:8%;top:44%}.fc6{right:8%;top:48%}
+.logo-strip{padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.logo-strip p{text-align:center;color:var(--muted);font-weight:800;margin-bottom:20px;padding:0 16px}
+.strip-track{display:flex;gap:16px;width:max-content;animation:drift 26s linear infinite;will-change:transform}
+.logo-chip{flex:0 0 auto;background:#fff;border-radius:16px;padding:12px 20px;display:flex;align-items:center;justify-content:center;min-width:140px;height:64px}
+.logo-chip img{max-height:40px;max-width:130px;object-fit:contain}.logo-chip.text{background:linear-gradient(135deg,#0b7a43,#22c55e);color:#fff;font-weight:900;font-size:17px}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.map-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;margin-top:30px}
+.map-box{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:18px}
+.city-dot{fill:#4ade80;stroke:#052e16;stroke-width:1.5;transition:r .3s}.city-dot.active{fill:var(--gold)}
+.city-line{stroke:rgba(74,222,128,.25);stroke-width:1.6;fill:none;transition:stroke .3s}.city-line.active{stroke:var(--gold);stroke-width:2.6}
+.city-label{fill:#d9fbe7;font-size:11px;font-weight:700}
+.readout{background:linear-gradient(160deg,rgba(34,197,94,.2),rgba(6,35,26,.9));border:1px solid rgba(134,239,172,.4);border-radius:24px;padding:24px}
+.readout .demo-tag{display:inline-block;background:rgba(245,179,1,.2);color:#fcd34d;border:1px solid rgba(245,179,1,.5);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:900;letter-spacing:.1em}
+.readout h3{font-size:30px;margin:12px 0 6px}.readout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.total{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}.total b{font-size:clamp(19px,3vw,28px);display:block;color:#86efac}.total span{color:var(--muted);font-size:13px}
+.feed{margin-top:18px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--muted);font-size:14px;min-height:52px}.feed b{color:#86efac}
+.ba-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin-top:34px}
+.ba-card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:24px;min-height:320px}
+.ba-card.before{transform:rotate(-1.2deg)}.ba-card.after{border-color:rgba(74,222,128,.5);background:linear-gradient(160deg,rgba(34,197,94,.18),rgba(6,35,26,.92))}
+.mess{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.mess span{background:rgba(248,113,113,.13);border:1px solid rgba(248,113,113,.4);color:#fecaca;padding:10px 13px;border-radius:13px;font-weight:700;font-size:14px}.mess span:nth-child(odd){transform:rotate(-2deg)}.mess span:nth-child(even){transform:rotate(1.6deg)}
+.ba-arrow{font-size:38px;color:var(--gold);font-weight:950}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:32px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:28px}
+.calc label{display:block;font-weight:800;margin:18px 0 8px}.calc label:first-child{margin-top:0}.calc output{color:#86efac}
+input[type=range]{width:100%;height:44px;accent-color:var(--green);cursor:pointer}
+.calc-results{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.sim{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;margin-top:32px}
+.sim-phone{background:linear-gradient(165deg,#0d3524,#051b11);border:1px solid rgba(134,239,172,.5);border-radius:36px;padding:24px;min-height:380px;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.sim-msg{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;line-height:1.55}.sim-msg.alert{border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.12)}.sim-msg.good{border-color:rgba(74,222,128,.55);background:rgba(34,197,94,.14)}
+.sim-steps{display:grid;gap:12px}.sim-step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;color:var(--muted);font-weight:700}.sim-step.active{border-color:var(--gold);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px}.card .ic{font-size:30px;margin-bottom:12px}.card p{color:var(--muted);line-height:1.6}
+a.card{text-decoration:none;color:var(--text);display:block}a.card:hover{border-color:rgba(74,222,128,.55)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin-top:34px;perspective:1100px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;transition:transform .35s}.plan:hover{transform:rotateY(-4deg) rotateX(2deg) translateY(-6px)}
+.plan.best{border-color:rgba(245,179,1,.65);background:linear-gradient(165deg,rgba(245,179,1,.16),rgba(6,35,26,.94))}
+.tag{display:inline-block;align-self:flex-start;padding:6px 12px;border-radius:99px;background:rgba(34,197,94,.16);color:#86efac;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.price{font-size:42px;font-weight:950;margin:14px 0}.price small{font-size:15px;color:var(--muted);font-weight:700}
+.unlimited{background:linear-gradient(135deg,rgba(34,197,94,.3),rgba(245,179,1,.18));border:1px solid rgba(74,222,128,.55);border-radius:18px;padding:14px;margin-bottom:16px}
+.unlimited b{font-size:17px}.unlimited span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.plan ul{list-style:none;margin:6px 0 22px;display:grid;gap:10px;color:var(--muted);line-height:1.5}.plan li::before{content:"✓ ";color:#4ade80;font-weight:900}.plan .btn{margin-top:auto}
+.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin-top:32px}
+.install-steps{margin:16px 0 20px 20px;display:grid;gap:11px;color:var(--muted);line-height:1.55}.install-note{color:var(--muted);font-size:14px;line-height:1.6;margin-top:14px}
+.blocked-box{margin-top:20px;background:rgba(245,179,1,.1);border:1px solid rgba(245,179,1,.5);border-radius:24px;padding:24px}.blocked-box p{color:var(--muted);line-height:1.65;margin-top:8px}
+.blocked-path{display:inline-block;margin-top:12px;background:rgba(0,0,0,.35);border:1px solid var(--line);padding:11px 15px;border-radius:13px;font-weight:800}
+details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 20px;margin-top:13px}
+summary{cursor:pointer;font-weight:850;font-size:17px;padding:16px 0;min-height:48px}details p{color:var(--muted);line-height:1.65;padding-bottom:18px}
+.demo-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;margin-top:30px}
+.video-phone{width:min(88vw,380px);aspect-ratio:9/16;border-radius:38px;overflow:hidden;border:1px solid rgba(134,239,172,.5);box-shadow:0 38px 90px rgba(0,0,0,.55);background:#000}
+.video-phone video{width:100%;height:100%;object-fit:contain;display:block}
+.cta{text-align:center;background:linear-gradient(160deg,rgba(34,197,94,.26),rgba(6,35,26,.95));border:1px solid rgba(134,239,172,.45);border-radius:34px;padding:56px 24px}.cta .lead{margin:0 auto}
+footer{border-top:1px solid var(--line);padding:42px 20px 30px;text-align:center;color:var(--muted);line-height:2}
+footer a{color:#86efac;text-decoration:none;font-weight:700}
+.marquee{overflow:hidden;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.marquee-track{display:flex;width:max-content;animation:drift 55s linear infinite;color:var(--muted);font-size:14px;white-space:nowrap}
+.wa-sticky{position:fixed;right:16px;bottom:16px;z-index:75;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;text-decoration:none;font-weight:900;font-size:14px;padding:11px 16px;border-radius:999px;box-shadow:0 16px 38px rgba(37,211,102,.45);min-height:46px;transition:opacity .3s,transform .3s}
+.wa-sticky svg{width:20px;height:20px;fill:#fff}.wa-sticky.hide{opacity:0;pointer-events:none;transform:translateY(14px)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){header nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(4,21,14,.97);padding:14px 20px 20px;border-bottom:1px solid var(--line)}header nav.open{display:flex}.menu-btn{display:block}.map-wrap,.calc,.sim,.demo-grid{grid-template-columns:1fr}.demo-grid{justify-items:center;text-align:center}.ba-grid{grid-template-columns:1fr}.ba-arrow{transform:rotate(90deg);justify-self:center}.fc5,.fc6{display:none}}
+@media(max-width:560px){main{padding:0 16px}section{padding:58px 0}.stage{height:500px}.flow-card{font-size:12px;padding:9px 11px;max-width:150px}.fc1{left:0;top:2%}.fc2{right:0;top:6%}.fc3{left:0;bottom:4%}.fc4{right:0;bottom:0}.readout-grid,.totals{grid-template-columns:1fr 1fr 1fr;gap:7px}.stat{padding:9px}.stat b{font-size:16px}.calc{padding:20px}.calc-results{grid-template-columns:1fr 1fr}.brand{font-size:19px}header{padding:10px 14px}.wa-sticky{right:12px;bottom:12px}}
+@media(max-width:360px){.flow-card{display:none}.stage{height:470px}.readout-grid,.totals{grid-template-columns:1fr}.calc-results{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <header>
-  <a class="brand-link" href="/" aria-label="Tracker Bhai home">
-    <img src="logo.webp" alt="Tracker Bhai logo">
-    <div class="brand">Tracker <span>Bhai</span></div>
-  </a>
-  <nav>
-    <a href="#service">Service</a><a href="#couriers">Couriers</a><a href="#video">Video</a><a href="#packages">Packages</a><a href="#install">Install</a>
-    <a class="btn btn-ghost" href="https://www.trackerbhai.site">Login</a>
-  </nav>
+<a class="brand-link" href="/"><img src="logo.webp" alt="Tracker Bhai"><span class="brand">Tracker <span>Bhai</span></span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<nav id="mainNav">
+<a href="#features">Features</a><a href="#couriers">Couriers</a><a href="#packages">Pricing</a><a href="#install">Install</a><a href="#blog">Blog</a><a href="#questions">Questions</a>
+<a class="btn btn-ghost" href="https://www.trackerbhai.site/">Login</a>
+</nav>
 </header>
 <main>
-  <section class="hero">
-    <span class="eyebrow">Made in Germany · Built for Pakistan</span>
-    <h1>Every parcel. Every rupee.<br><span class="grad">One premium dashboard.</span></h1>
-    <p class="lead">Tracker Bhai connects 66 courier companies into one clear mobile dashboard — orders, returns, problem alerts and COD accounts, always in front of you.</p>
-    <div class="hero-cta">
-      <a class="btn btn-wa" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%207-day%20free%20trial">Start 7-day free trial</a>
-      <a class="btn btn-ghost" href="https://www.trackerbhai.site/downloads/tracker-bhai.apk">Download Android app</a>
-    </div>
-    <p class="hero-note">Setup is done for you. No card required for the trial.</p>
-  </section>
+<section class="hero">
+<span class="eyebrow">Made in Germany · Built for Pakistan</span>
+<h1>Every parcel.<br><span class="grad">Every rupee.</span></h1>
+<p class="lead">66 courier companies send their data into one seller dashboard — orders, COD, returns and problem alerts, clear in one place. Tracker Bhai is not a delivery company; it is your control room.</p>
+<div class="hero-cta">
+<a class="btn btn-wa" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%207-day%20free%20trial">Start 7-day free trial</a>
+<a class="btn btn-ghost" href="#demo">Watch demo</a>
+</div>
+<p class="hero-note">Setup done for you · No per-order charges · Launching January 2027</p>
+<div class="stage" id="heroStage">
+<div class="flow-card fc1">Order booked<small>New COD order synced</small></div>
+<div class="flow-card fc2">Delivered ✓<small>Customer received parcel</small></div>
+<div class="flow-card fc3">COD received<small>Money clear in rupees</small></div>
+<div class="flow-card fc4">Return alert<small>Act today, save the sale</small></div>
+<div class="flow-card fc5">Tracking sent<small>WhatsApp in one tap</small></div>
+<div class="flow-card fc6">Problem order<small>Reason shown clearly</small></div>
+<div class="phone" id="heroPhone">
+<div class="notch"></div><h4>Assalam-o-Alaikum, Seller</h4><small>Today at a glance</small>
+<div class="stat-grid">
+<div class="stat g"><b>128</b><span>Delivered</span></div>
+<div class="stat o"><b>46</b><span>Pending</span></div>
+<div class="stat r"><b>9</b><span>Returns</span></div>
+<div class="stat b"><b>3</b><span>Problems</span></div>
+</div>
+<div class="cod"><small>COD to receive</small><br><b>Rs 184,500</b></div>
+</div>
+</div>
+</section>
+<section class="logo-strip" id="couriers">
+<p>Working with Pakistan’s courier companies — their data, one dashboard.</p>
+<div class="strip-track" id="stripTrack">
+<div class="logo-chip"><img src="logos/leopards.png" alt="Leopards"></div>
+<div class="logo-chip"><img src="logos/tcs.png" alt="TCS"></div>
+<div class="logo-chip"><img src="logos/postex.png" alt="PostEx"></div>
+<div class="logo-chip"><img src="logos/mnp.png" alt="M&amp;P"></div>
+<div class="logo-chip"><img src="logos/trax.png" alt="Trax"></div>
+<div class="logo-chip"><img src="logos/blueex.png" alt="BlueEx"></div>
+<div class="logo-chip"><img src="logos/callcourier.png" alt="Call Courier"></div>
+<div class="logo-chip text">Run Courier</div>
+</div>
+</section>
 
-  <section id="service">
-    <span class="eyebrow">The Service</span>
-    <h2>Your whole shop,<br>at a glance.</h2>
-    <p class="lead">Delivered, pending, return and problem orders stay visible all day, so nothing slips and no sale is lost quietly.</p>
-    <div class="stage" data-stage>
-      <div class="ring r1"></div><div class="ring r2"></div>
-      <div class="core"><img src="logo.webp" alt="Tracker Bhai"><b>Tracker Bhai</b><small>Your shop dashboard<br>Clear COD accounts in rupees</small></div>
-      <div class="tile green t-tl" data-tile="-1,-1"><span class="ic">✓</span>Delivered<small>Reached the customer</small></div>
-      <div class="tile orange t-tr" data-tile="1,-1"><span class="ic">◷</span>Pending<small>On the way</small></div>
-      <div class="tile red t-bl" data-tile="-1,1"><span class="ic">↩</span>Return<small>Coming back</small></div>
-      <div class="tile blue t-br" data-tile="1,1"><span class="ic">⚠</span>Problem<small>Needs your attention</small></div>
-    </div>
-    <div class="alert-pill reveal">CHECK NOW — problem orders are highlighted the moment they need you.</div>
-    <div class="split">
-      <div class="card reveal"><div class="ic">🔔</div><h3>Instant alerts</h3><p>Return, refused, customer not home, phone not answered — you are notified the same day, while the sale can still be saved.</p></div>
-      <div class="card reveal"><div class="ic">💬</div><h3>WhatsApp tracking</h3><p>Send customers their tracking link in one tap, and a review request after delivery.</p></div>
-      <div class="card reveal"><div class="ic">🧾</div><h3>Clear COD accounts</h3><p>Money to come, money received, money held — with monthly and yearly PDF reports.</p></div>
-      <div class="card reveal"><div class="ic">⭐</div><h3>Customer history</h3><p>Repeat customers earn stars. Risky customers are marked, so you book with confidence.</p></div>
-    </div>
-  </section>
+<section id="map">
+<span class="eyebrow">Pakistan Ecommerce Map</span>
+<h2>Orders from every city.<br><span class="grad">One dashboard.</span></h2>
+<p class="lead">Scroll and watch city after city light up as order data flows into your Tracker Bhai dashboard hub.</p>
+<div class="map-wrap">
+<div class="map-box">
+<svg viewBox="0 0 400 460" width="100%" role="img" aria-label="Stylized map of Pakistan">
+<polygon points="150,30 210,18 255,55 300,70 330,120 315,175 340,225 320,285 285,330 240,375 190,420 130,435 80,400 55,340 70,280 45,225 70,165 60,110 105,65" fill="rgba(34,197,94,.12)" stroke="rgba(134,239,172,.55)" stroke-width="2"/>
+<g id="cityLines"></g><g id="cityDots"></g>
+<circle cx="205" cy="235" r="17" fill="#f5b301"/><text x="205" y="240" text-anchor="middle" font-size="13" font-weight="900" fill="#231a00">TB</text>
+</svg>
+</div>
+<div>
+<div class="readout">
+<span class="demo-tag">DEMO DATA</span>
+<h3 id="cityName">Karachi</h3>
+<p style="color:var(--muted)">Sample city activity flowing into one dashboard.</p>
+<div class="readout-grid">
+<div class="stat"><b id="cityOrders">0</b><span>Orders today</span></div>
+<div class="stat g"><b id="cityDelivered">0%</b><span>Delivered</span></div>
+<div class="stat o"><b id="cityCod">Rs 0</b><span>COD booked</span></div>
+</div>
+</div>
+<div class="feed" id="liveFeed"><b>Demo live feed:</b> waiting for orders…</div>
+</div>
+</div>
+<div class="totals">
+<div class="total"><b data-count="66">0</b><span>Courier companies</span></div>
+<div class="total"><b data-count="10">0</b><span>Cities shown</span></div>
+<div class="total"><b>1</b><span>Seller dashboard</span></div>
+</div>
+<p class="hero-note">City numbers above are sample/demo figures, not real Pakistan statistics.</p>
+</section>
 
-  <section id="couriers">
-    <span class="eyebrow">66 Courier Companies</span>
-    <h2>All your couriers.<br>One login.</h2>
-    <p class="lead">No more opening portal after portal. Every connected courier reports into the same dashboard, with actual delivery charges shown per parcel.</p>
-    <div class="stage" data-stage>
-      <div class="ring r1"></div><div class="ring r2"></div>
-      <div class="core"><img src="logo.webp" alt="Tracker Bhai"><b>Tracker Bhai</b><small>66 courier companies<br>One dashboard</small></div>
-      <div class="logo-chip c1" data-tile="-1,-1"><img src="logos/leopards.png" alt="Leopards"></div>
-      <div class="logo-chip c2" data-tile="-.4,-1"><img src="logos/tcs.png" alt="TCS"></div>
-      <div class="logo-chip c3" data-tile=".4,-1"><img src="logos/postex.png" alt="PostEx"></div>
-      <div class="logo-chip c4" data-tile="1,-1"><img src="logos/mnp.png" alt="M&amp;P"></div>
-      <div class="logo-chip c5" data-tile="-1,1"><img src="logos/trax.png" alt="Trax"></div>
-      <div class="logo-chip c6" data-tile="-.4,1"><img src="logos/blueex.png" alt="BlueEx"></div>
-      <div class="logo-chip c7" data-tile=".4,1"><img src="logos/callcourier.png" alt="Call Courier"></div>
-      <div class="logo-chip c8" data-tile="1,1"><img src="logos/runcourier.png" alt="Run Courier"></div>
-    </div>
-  </section>
+<section id="before-after">
+<span class="eyebrow">Before / After</span>
+<h2>From daily mess<br>to <span class="grad">one clear screen.</span></h2>
+<div class="ba-grid">
+<div class="ba-card before reveal"><h3>Before Tracker Bhai</h3><p style="color:var(--muted);line-height:1.6">Ten portals, three Excel sheets and a phone full of “order kahan pohncha?”</p>
+<div class="mess"><span>Courier portal 1</span><span>Courier portal 2</span><span>Excel sheet</span><span>WhatsApp chats</span><span>Missed return</span><span>COD confusion</span><span>Customer waiting</span><span>Lost sale</span></div></div>
+<div class="ba-arrow">→</div>
+<div class="ba-card after reveal"><h3>After Tracker Bhai</h3><p style="color:var(--muted);line-height:1.6">Every courier reports into one dashboard. You see what needs action today.</p>
+<div class="stat-grid">
+<div class="stat g"><b>Delivered</b><span>Reached customer</span></div>
+<div class="stat o"><b>Pending</b><span>On the way</span></div>
+<div class="stat r"><b>Returns</b><span>Coming back</span></div>
+<div class="stat b"><b>Problems</b><span>Act now</span></div>
+</div><div class="cod" style="margin-top:12px;background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.4);border-radius:16px;padding:12px"><b style="color:#86efac">COD clear in rupees</b></div></div>
+</div>
+</section>
 
-  <section id="video">
-    <span class="eyebrow">Post a Video</span>
-    <h2>One video. Every platform.<br>One click.</h2>
-    <p class="lead">Upload once in the app, add your caption, five hashtags and city, choose your platforms — and post or schedule everywhere at the same time.</p>
-    <div class="stage" data-stage>
-      <div class="ring r1"></div><div class="ring r2"></div>
-      <div class="core"><img src="logo.webp" alt="Tracker Bhai"><b>Post a Video</b><small>One upload<br>Every platform</small></div>
-      <div class="tile fb t-tl" data-tile="-1,-1"><span class="ic">f</span>Facebook<small>Your Page, your choice</small></div>
-      <div class="tile yt t-tr" data-tile="1,-1"><span class="ic">▶</span>YouTube<small>Shorts and videos</small></div>
-      <div class="tile ig t-bl" data-tile="-1,1"><span class="ic">◎</span>Instagram<small>Reels in one tap</small></div>
-      <div class="tile tt t-br" data-tile="1,1"><span class="ic">♪</span>TikTok<small>Posted for you</small></div>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><b class="num">1</b><h3>Upload</h3><p>Choose your video from your phone or laptop.</p></div>
-      <div class="step reveal"><b class="num">2</b><h3>Caption</h3><p>Add title, caption, up to five hashtags and your city.</p></div>
-      <div class="step reveal"><b class="num">3</b><h3>Choose</h3><p>Select your Facebook Page and the platforms you want.</p></div>
-      <div class="step reveal"><b class="num">4</b><h3>Post</h3><p>Post now or schedule it. Status is shown per platform.</p></div>
-    </div>
-  </section>
+<section id="calculator">
+<span class="eyebrow">COD Calculator</span>
+<h2>See your money.<br><span class="grad">See your returns.</span></h2>
+<p class="lead">Move the sliders with your own monthly numbers. This is an estimate to help you plan — not a guarantee.</p>
+<div class="calc reveal">
+<div>
+<label>Orders per month: <output id="oOrders">500</output></label>
+<input type="range" id="rOrders" min="50" max="5000" step="50" value="500">
+<label>Average COD: <output id="oCod">Rs 3,000</output></label>
+<input type="range" id="rCod" min="500" max="15000" step="250" value="3000">
+<label>Return rate: <output id="oReturn">15%</output></label>
+<input type="range" id="rReturn" min="0" max="50" step="1" value="15">
+</div>
+<div class="calc-results">
+<div class="stat"><b id="cBooked">Rs 0</b><span>COD booked / month</span></div>
+<div class="stat g"><b id="cDelivered">Rs 0</b><span>Expected delivered COD</span></div>
+<div class="stat r"><b id="cReturns">0</b><span>Return orders</span></div>
+<div class="stat o"><b id="cStuck">Rs 0</b><span>Money stuck in returns</span></div>
+</div>
+</div>
+</section>
 
-  <section id="packages">
-    <span class="eyebrow">Packages</span>
-    <h2>Three packages.<br>No hidden charges.</h2>
-    <p class="lead">Video only, COD only, or everything together. Every package starts with a 7-day free trial, and setup is done for you.</p>
-    <div class="plans">
-      <div class="plan reveal">
-        <span class="tag">Video Only</span><h3>Post everywhere</h3>
-        <div class="price">Rs 3,000<small> / month</small></div>
-        <ul><li>One video, all platforms</li><li>Facebook, YouTube, Instagram, TikTok</li><li>Caption, hashtags and city</li><li>Post now or schedule</li></ul>
-        <a class="btn btn-ghost" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%20Video%20Only%20package%20Rs%203%2C000">Choose Video Only</a>
-      </div>
-      <div class="plan reveal">
-        <span class="tag">COD Only</span><h3>Orders under control</h3>
-        <div class="price">Rs 5,000<small> / month</small></div>
-        <ul><li>Unlimited orders</li><li>66 courier companies</li><li>Returns and problem alerts</li><li>Clear COD accounts and PDF reports</li><li>WhatsApp tracking messages</li></ul>
-        <a class="btn btn-wa" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%20COD%20Only%20package%20Rs%205%2C000">Choose COD Only</a>
-      </div>
-      <div class="plan best reveal">
-        <span class="tag">Best Value</span><h3>All-in-One</h3>
-        <div class="price">Rs 8,000<small> / month</small></div>
-        <ul><li>Everything in COD Only</li><li>Everything in Video Only</li><li>Unlimited orders, 66 couriers</li><li>Alerts, accounts and posting</li><li>One app for the whole shop</li></ul>
-        <a class="btn btn-gold" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%20All-in-One%20package%20Rs%208%2C000">Choose All-in-One</a>
-      </div>
-    </div>
-  </section>
+<section id="simulation">
+<span class="eyebrow">Return Alert Demo</span>
+<h2>A problem parcel.<br><span class="grad">A saved sale.</span></h2>
+<p class="lead">Demo simulation — tap Next step and see how fast a seller can act.</p>
+<div class="sim">
+<div class="sim-phone">
+<h4>Tracker Bhai</h4><small>Demo notification</small>
+<div id="simMessages"></div>
+</div>
+<div>
+<div class="sim-steps" id="simSteps">
+<div class="sim-step">1. Parcel marked problem by courier</div>
+<div class="sim-step">2. Instant alert on your phone</div>
+<div class="sim-step">3. One tap to WhatsApp the customer</div>
+<div class="sim-step">4. Customer replies and confirms</div>
+<div class="sim-step">5. Sale saved — parcel delivered</div>
+</div>
+<div class="hero-cta" style="justify-content:flex-start">
+<button class="btn btn-wa" id="simNext" type="button">Next step</button>
+<button class="btn btn-ghost" id="simReset" type="button">Restart demo</button>
+</div>
+</div>
+</div>
+</section>
+<section id="features">
+<span class="eyebrow">Features</span>
+<h2>Your whole shop,<br><span class="grad">at a glance.</span></h2>
+<p class="lead">Delivered, pending, return and problem orders stay visible all day, so nothing slips and no sale is lost quietly.</p>
+<div class="grid">
+<div class="card reveal"><div class="ic">🔔</div><h3>Instant alerts</h3><p>Return, refused, customer not home, phone not answered — you are notified the same day, while the sale can still be saved.</p></div>
+<div class="card reveal"><div class="ic">💬</div><h3>WhatsApp tracking</h3><p>Send customers their tracking link in one tap, and a review request after delivery.</p></div>
+<div class="card reveal"><div class="ic">🧾</div><h3>Clear COD accounts</h3><p>Money to come, money received, money held — actual courier charges, with monthly and yearly PDF reports.</p></div>
+<div class="card reveal"><div class="ic">⭐</div><h3>Customer history</h3><p>Repeat customers earn stars. Risky customers are marked, so you book with confidence.</p></div>
+<div class="card reveal"><div class="ic">🎬</div><h3>Post a Video</h3><p>Upload once, add caption, five hashtags and city, choose platforms — post or schedule everywhere.</p></div>
+<div class="card reveal"><div class="ic">📱</div><h3>Urdu / English app</h3><p>Simple mobile-first app in Urdu or English. Setup is done for you; you just sign in.</p></div>
+</div>
+</section>
 
-  <section id="install">
-    <span class="eyebrow">Install Guide</span>
-    <h2>Install Tracker Bhai<br>on your phone.</h2>
-    <p class="lead">Choose your phone below. Android users install the app file. iPhone users add Tracker Bhai to the Home Screen from Safari.</p>
-    <div class="install-grid">
-      <div class="install-card reveal">
-        <div class="ic">🤖</div>
-        <h3>Android</h3>
-        <p>Install the Tracker Bhai Android app in less than a minute.</p>
-        <ol class="install-steps">
-          <li><span>Tap <strong>Download Android app</strong>.</span></li>
-          <li><span>Open the downloaded <strong>tracker-bhai.apk</strong> file.</span></li>
-          <li><span>If Android asks, allow <strong>Install unknown apps</strong> for your browser.</span></li>
-          <li><span>Tap <strong>Install</strong>. If Play Protect asks, tap <strong>Install anyway</strong>.</span></li>
-          <li><span>Open Tracker Bhai and sign in.</span></li>
-        </ol>
-        <a class="btn btn-wa" href="https://www.trackerbhai.site/downloads/tracker-bhai.apk">Download Android app</a>
-        <p class="install-note">Install only from trackerbhai.site. Small updates arrive inside the app, so you do not need to install again for every update.</p>
-      </div>
-      <div class="install-card reveal">
-        <div class="ic">🍎</div>
-        <h3>iPhone</h3>
-        <p>Add Tracker Bhai to your Home Screen. It opens like an app.</p>
-        <ol class="install-steps">
-          <li><span>Open <strong>www.trackerbhai.site</strong> in <strong>Safari</strong>.</span></li>
-          <li><span>Tap the <strong>Share</strong> button at the bottom.</span></li>
-          <li><span>Choose <strong>Add to Home Screen</strong>.</span></li>
-          <li><span>Tap <strong>Add</strong>.</span></li>
-          <li><span>Open Tracker Bhai from your Home Screen and sign in.</span></li>
-        </ol>
-        <a class="btn btn-ghost" href="https://www.trackerbhai.site/">Open Tracker Bhai</a>
-        <p class="install-note">Use Safari for this step. Chrome on iPhone may not show Add to Home Screen in the same way.</p>
-      </div>
-    </div>
-    <div class="blocked-box reveal">
-      <h3>⚠ Samsung says “Unknown app blocked”?</h3>
-      <p>This is Samsung Auto Blocker. It blocks apps installed outside the Play Store or Galaxy Store. Turn it off only for the installation, then turn it back on.</p>
-      <span class="blocked-path">Settings → Security and privacy → Auto Blocker → Off</span>
-      <p>Install Tracker Bhai from trackerbhai.site, open the app once, then go back to the same setting and turn <strong>Auto Blocker On</strong> again.</p>
-    </div>
-  </section>
+<section id="packages">
+<span class="eyebrow">Packages</span>
+<h2>Three packages.<br><span class="grad">No hidden charges.</span></h2>
+<p class="lead">COD packages are fully unlimited. Every package starts with a 7-day free trial, and setup is done for you.</p>
+<div class="plans">
+<div class="plan reveal">
+<span class="tag">Video Only</span><h3>Post everywhere</h3>
+<div class="price">Rs 3,000<small> / month</small></div>
+<ul><li>One video, all platforms</li><li>Facebook, YouTube, Instagram, TikTok</li><li>Caption, hashtags and city</li><li>Post now or schedule</li><li>Posting follows each platform’s approval and rules</li></ul>
+<a class="btn btn-ghost" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%20Video%20Only%20package%20Rs%203%2C000">Choose Video Only</a>
+</div>
+<div class="plan reveal">
+<span class="tag">COD Only</span><h3>Orders under control</h3>
+<div class="price">Rs 5,000<small> / month</small></div>
+<div class="unlimited"><b>∞ Unlimited package — no limits</b><span>One package. Use as much as you want.</span></div>
+<ul><li>Unlimited tracking numbers</li><li>Unlimited orders</li><li>Unlimited usage</li><li>No per-order charges — flat Rs 5,000/month</li><li>66 courier companies</li><li>Returns, problem alerts, COD accounts, PDF reports</li></ul>
+<a class="btn btn-wa" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%20COD%20Only%20package%20Rs%205%2C000">Choose COD Only</a>
+</div>
+<div class="plan best reveal">
+<span class="tag">Best Value</span><h3>All-in-One</h3>
+<div class="price">Rs 8,000<small> / month</small></div>
+<div class="unlimited"><b>∞ Unlimited COD included</b><span>One package. Use as much as you want.</span></div>
+<ul><li>Unlimited tracking numbers</li><li>Unlimited orders and usage</li><li>No per-order charges</li><li>Everything in COD Only</li><li>Everything in Video Only</li><li>One app for the whole shop</li></ul>
+<a class="btn btn-gold" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%20All-in-One%20package%20Rs%208%2C000">Choose All-in-One</a>
+</div>
+</div>
+</section>
 
-  <section>
-    <span class="eyebrow">Questions</span>
-    <h2>Everything, answered.</h2>
-    <details class="reveal"><summary>What is Tracker Bhai?</summary><p>A premium dashboard for online sellers in Pakistan. Orders from 66 courier companies, returns, problem alerts and COD accounts live in one mobile app.</p></details>
-    <details class="reveal"><summary>How does one-click video posting work?</summary><p>Open Post a Video in the app, upload your video, add a caption with up to five hashtags and your city, select your Facebook Page and platforms, then post or schedule. Posting follows each platform's own rules.</p></details>
-    <details class="reveal"><summary>Is there a free trial?</summary><p>Yes — 7 days free. Setup is done for you; you only connect your own courier and social accounts.</p></details>
-    <details class="reveal"><summary>How will I know about a return?</summary><p>The moment a parcel is marked return or problem — customer not home, call not answered, refused — an alert appears in the app so you can act the same day.</p></details>
-    <details class="reveal"><summary>What does it cost?</summary><p>Video Only is Rs 3,000 per month, COD Only is Rs 5,000 per month with unlimited orders, and All-in-One is Rs 8,000 per month with both included.</p></details>
-    <details class="reveal"><summary>When is the launch?</summary><p>January 2027. Trials are open now — message us on WhatsApp to begin.</p></details>
-  </section>
+<section id="install">
+<span class="eyebrow">Install Guide</span>
+<h2>Install Tracker Bhai<br><span class="grad">on your phone.</span></h2>
+<p class="lead">Android users install the app file. iPhone users add Tracker Bhai to the Home Screen from Safari.</p>
+<div class="install-grid">
+<div class="card reveal"><div class="ic">🤖</div><h3>Android</h3><p>Install the Tracker Bhai Android app in less than a minute.</p>
+<ol class="install-steps">
+<li>Tap <strong>Download Android app</strong>.</li>
+<li>Open the downloaded <strong>tracker-bhai.apk</strong> file.</li>
+<li>If Android asks, allow <strong>Install unknown apps</strong> for your browser.</li>
+<li>Tap <strong>Install</strong>. If Play Protect asks, tap <strong>Install anyway</strong>.</li>
+<li>Open Tracker Bhai and sign in.</li>
+</ol>
+<a class="btn btn-wa" href="https://www.trackerbhai.site/downloads/tracker-bhai.apk">Download Android app</a>
+<p class="install-note">Install only from trackerbhai.site. Small updates arrive inside the app.</p></div>
+<div class="card reveal"><div class="ic">🍎</div><h3>iPhone</h3><p>Add Tracker Bhai to your Home Screen. It opens like an app.</p>
+<ol class="install-steps">
+<li>Open <strong>www.trackerbhai.site</strong> in <strong>Safari</strong>.</li>
+<li>Tap the <strong>Share</strong> button.</li>
+<li>Choose <strong>Add to Home Screen</strong>.</li>
+<li>Tap <strong>Add</strong>.</li>
+<li>Open Tracker Bhai from your Home Screen and sign in.</li>
+</ol>
+<a class="btn btn-ghost" href="https://www.trackerbhai.site/">Open Tracker Bhai</a>
+<p class="install-note">Use Safari for this step.</p></div>
+</div>
+<div class="blocked-box reveal">
+<h3>⚠ Samsung says “Unknown app blocked”?</h3>
+<p>This is Samsung Auto Blocker. Turn it off only for the installation, then turn it back on.</p>
+<span class="blocked-path">Settings → Security and privacy → Auto Blocker → Off</span>
+<p>Install Tracker Bhai from trackerbhai.site, open the app once, then turn <strong>Auto Blocker On</strong> again.</p>
+</div>
+</section>
 
-  <section>
-    <div class="cta reveal">
-      <h2>Your issue.<br>Our responsibility.</h2>
-      <p class="lead">Start your 7-day free trial today and see every order, return and rupee in one place.</p>
-      <div class="hero-cta">
-        <a class="btn btn-wa" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%207-day%20free%20trial">Start free trial</a>
-        <a class="btn btn-ghost" href="tools.html">Free tools</a>
-      </div>
-    </div>
-  </section>
+<section id="tools">
+<span class="eyebrow">Free Tools</span>
+<h2>Free tools for<br><span class="grad">every seller.</span></h2>
+<div class="grid">
+<a class="card reveal" href="https://trackerbhai.site/tools.html"><div class="ic">🧮</div><h3>COD profit calculator</h3><p>Check profit after courier charges and returns before you book.</p></a>
+<a class="card reveal" href="https://trackerbhai.site/tools.html"><div class="ic">↩</div><h3>Free return report</h3><p>Upload your orders file and see your return rate clearly.</p></a>
+<a class="card reveal" href="https://trackerbhai.site/tools.html"><div class="ic">🛡</div><h3>Customer risk check</h3><p>Spot risky repeat-return customers from your own order history.</p></a>
+</div>
+</section>
 
-  <section id="demo" class="demo-video">
-    <span class="eyebrow">Dashboard Demo</span>
-    <h2>See Tracker Bhai<br>in action.</h2>
-    <p class="lead">Watch the dashboard, orders, tracking, return alerts, repeat customers, reports and notifications explained step by step.</p>
-    <div class="video-frame reveal">
-      <video controls playsinline preload="metadata" poster="tracker-bhai-dashboard-demo-cover.jpg">
-        <source src="tracker-bhai-dashboard-demo.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-    <p class="demo-note">Demo data only. No real customer information is shown.</p>
-  </section>
+<section id="blog">
+<span class="eyebrow">Seller Blog</span>
+<h2>Guides that help<br><span class="grad">you sell more.</span></h2>
+<div class="grid">
+<a class="card reveal" href="https://blog.trackerbhai.site/"><div class="ic">↩</div><h3>How to reduce COD returns</h3><p>Simple checks before booking that save parcels and money.</p></a>
+<a class="card reveal" href="https://blog.trackerbhai.site/"><div class="ic">🧾</div><h3>Understand courier charges</h3><p>Actual charges, taxes and hidden costs explained in rupees.</p></a>
+<a class="card reveal" href="https://blog.trackerbhai.site/"><div class="ic">⭐</div><h3>Repeat customers, more profit</h3><p>Find your best buyers and serve them first.</p></a>
+<a class="card reveal" href="https://blog.trackerbhai.site/"><div class="ic">💬</div><h3>WhatsApp tracking updates</h3><p>Keep customers informed and reduce “order kahan hai?” calls.</p></a>
+</div>
+<div class="hero-cta"><a class="btn btn-ghost" href="https://blog.trackerbhai.site/">View all blog posts</a></div>
+</section>
+<section id="questions">
+<span class="eyebrow">Questions</span>
+<h2>Everything, answered.</h2>
+<details class="reveal"><summary>What is Tracker Bhai?</summary><p>A premium dashboard for online sellers in Pakistan. Orders from 66 courier companies, returns, problem alerts and COD accounts live in one mobile app. Tracker Bhai is not a delivery company — courier companies deliver; Tracker Bhai shows you everything in one place.</p></details>
+<details class="reveal"><summary>How does one-click video posting work?</summary><p>Open Post a Video in the app, upload your video, add a caption with up to five hashtags and your city, select your Facebook Page and platforms, then post or schedule. Posting follows each platform’s own approval and rules.</p></details>
+<details class="reveal"><summary>Is there a free trial?</summary><p>Yes — 7 days free. Setup is done for you; you only connect your own courier and social accounts. The COD package has no per-order charges.</p></details>
+<details class="reveal"><summary>How will I know about a return?</summary><p>The moment a parcel is marked return or problem — customer not home, call not answered, refused — an alert appears with the order number and reason where the courier provides it, so you can act the same day.</p></details>
+<details class="reveal"><summary>What does it cost?</summary><p>Video Only is Rs 3,000 per month. COD Only is Rs 5,000 per month with unlimited tracking numbers, unlimited orders and unlimited usage — no per-order charges. All-in-One is Rs 8,000 per month with unlimited COD plus video posting.</p></details>
+<details class="reveal"><summary>When is the launch?</summary><p>January 2027. Trials are open now — message us on WhatsApp to begin.</p></details>
+</section>
+
+<section id="demo">
+<span class="eyebrow">Dashboard Demo</span>
+<div class="demo-grid">
+<div>
+<h2>See Tracker Bhai<br><span class="grad">in action.</span></h2>
+<p class="lead">Watch the dashboard, orders, tracking, return alerts, repeat customers, reports and notifications explained step by step.</p>
+<div class="grid" style="grid-template-columns:1fr;margin-top:22px">
+<div class="card"><h3>✓ Every order, one screen</h3><p>Delivered, pending, return and problem — always visible.</p></div>
+<div class="card"><h3>✓ COD clear in rupees</h3><p>Actual charges and money to receive, no guessing.</p></div>
+<div class="card"><h3>✓ Alerts that save sales</h3><p>Act on problem parcels the same day.</p></div>
+</div>
+<p class="install-note">Demo data only. No real customer information is shown.</p>
+</div>
+<div class="video-phone reveal" id="videoPhone">
+<video controls playsinline preload="metadata" poster="tracker-bhai-dashboard-demo-cover.jpg">
+<source src="tracker-bhai-dashboard-demo.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
+</div>
+</div>
+</section>
+
+<section>
+<div class="cta reveal">
+<h2>Your issue.<br>Our responsibility.</h2>
+<p class="lead">Start your 7-day free trial today and see every order, return and rupee in one place.</p>
+<div class="hero-cta">
+<a class="btn btn-wa" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%207-day%20free%20trial">Start free trial</a>
+<a class="btn btn-ghost" href="https://trackerbhai.site/tools.html">Free tools</a>
+</div>
+</div>
+</section>
 </main>
 <footer>
-  <div><b style="color:var(--text)">Tracker Bhai</b> · Made in Germany · Launching January 2027</div>
-  <div>
-    <a href="https://wa.me/4917660019583">WhatsApp +49 176 60019583</a> ·
-    <a href="https://whatsapp.com/channel/0029Vb9krPW0G0Xd2vXblh1l">WhatsApp Channel</a> ·
-    <a href="https://www.instagram.com/trackerbhai.pk/">Instagram</a> ·
-    <a href="https://www.tiktok.com/@trackerbhai.pk">TikTok</a> ·
-    <a href="https://blog.trackerbhai.site/">Blog</a>
-  </div>
-  <div>
-    <a href="https://www.trackerbhai.site">Client Login</a> ·
-    <a href="privacy.html">Privacy Policy</a> ·
-    <a href="terms.html">Terms</a> ·
-    <a href="tools.html">Free Tools</a>
-  </div>
-  <div class="marquee" aria-label="66 courier companies"><div class="marquee-track"><span>Leopards • TCS • PostEx • Trax • BlueEx • M&amp;P • Call Courier • Run Courier • InstaWorld • DEX (Daraz Express) • BarqRaftar • Flaship • FulfillKaro • ShipNOC • ShipKartex • Zoom Courier • Smart Courier • Argo Courier • ZM Express • Daewoo FastEx • Pakistan Post • Rider • Swyft Logistics • Tranzo • CouriersNext • DigiDokaan • Dastaq • Alfa Courier • Next Step • Oshi Courier • Smartlane • Stallion • XPS World Wide Express • BarqXpress • Asan Express • Lume Courier • Deshi Express (Bridge) • Rocket Courier • Logikea • Bouraq COD • Fardar Express • eCourier • MXC • PentaExpress • Fly Courier • Dakia • Camel Courier • DoDeliver • Active Courier • RS Courier • Swift Post • Shaheen Delivery • TSC Courier • Same Day Delivery • AH&amp;L Logistics • Lama Logistics • RadEx Logistics • City Courier • CityLine Couriers • CourierX • Speedaf Express • NK Fulfilment • Trust Courier Logistic • Dot Express • Bykea Delivery • QWQER Pakistan — 66 courier companies in one dashboard. • </span><span aria-hidden="true">Leopards • TCS • PostEx • Trax • BlueEx • M&amp;P • Call Courier • Run Courier • InstaWorld • DEX (Daraz Express) • BarqRaftar • Flaship • FulfillKaro • ShipNOC • ShipKartex • Zoom Courier • Smart Courier • Argo Courier • ZM Express • Daewoo FastEx • Pakistan Post • Rider • Swyft Logistics • Tranzo • CouriersNext • DigiDokaan • Dastaq • Alfa Courier • Next Step • Oshi Courier • Smartlane • Stallion • XPS World Wide Express • BarqXpress • Asan Express • Lume Courier • Deshi Express (Bridge) • Rocket Courier • Logikea • Bouraq COD • Fardar Express • eCourier • MXC • PentaExpress • Fly Courier • Dakia • Camel Courier • DoDeliver • Active Courier • RS Courier • Swift Post • Shaheen Delivery • TSC Courier • Same Day Delivery • AH&amp;L Logistics • Lama Logistics • RadEx Logistics • City Courier • CityLine Couriers • CourierX • Speedaf Express • NK Fulfilment • Trust Courier Logistic • Dot Express • Bykea Delivery • QWQER Pakistan — 66 courier companies in one dashboard. • </span></div></div>
+<div><b style="color:var(--text)">Tracker Bhai</b> · Made in Germany · Launching January 2027</div>
+<div>
+<a href="https://wa.me/4917660019583">WhatsApp +49 176 60019583</a> ·
+<a href="https://whatsapp.com/channel/0029Vb9krPW0G0Xd2vXblh1l">WhatsApp Channel</a> ·
+<a href="https://www.instagram.com/trackerbhai.pk/">Instagram</a> ·
+<a href="https://www.tiktok.com/@trackerbhai.pk">TikTok</a> ·
+<a href="https://blog.trackerbhai.site/">Blog</a>
+</div>
+<div>
+<a href="https://www.trackerbhai.site/">Client Login</a> ·
+<a href="privacy.html">Privacy Policy</a> ·
+<a href="terms.html">Terms</a> ·
+<a href="https://trackerbhai.site/tools.html">Free Tools</a>
+</div>
+<div class="marquee" aria-label="66 courier companies"><div class="marquee-track"><span>Leopards • TCS • PostEx • Trax • BlueEx • M&amp;P • Call Courier • Run Courier • InstaWorld • DEX (Daraz Express) • BarqRaftar • Flaship • FulfillKaro • ShipNOC • ShipKartex • Zoom Courier • Smart Courier • Argo Courier • ZM Express • Daewoo FastEx • Pakistan Post • Rider • Swyft Logistics • Tranzo • CouriersNext • DigiDokaan • Dastaq • Alfa Courier • Next Step • Oshi Courier • Smartlane • Stallion • XPS World Wide Express • BarqXpress • Asan Express • Lume Courier • Deshi Express (Bridge) • Rocket Courier • Logikea • Bouraq COD • Fardar Express • eCourier • MXC • PentaExpress • Fly Courier • Dakia • Camel Courier • DoDeliver • Active Courier • RS Courier • Swift Post • Shaheen Delivery • TSC Courier • Same Day Delivery • AH&amp;L Logistics • Lama Logistics • RadEx Logistics • City Courier • CityLine Couriers • CourierX • Speedaf Express • NK Fulfilment • Trust Courier Logistic • Dot Express • Bykea Delivery • QWQER Pakistan — 66 courier companies in one dashboard. •&nbsp;</span><span aria-hidden="true">Leopards • TCS • PostEx • Trax • BlueEx • M&amp;P • Call Courier • Run Courier • InstaWorld • DEX (Daraz Express) • BarqRaftar • Flaship • FulfillKaro • ShipNOC • ShipKartex • Zoom Courier • Smart Courier • Argo Courier • ZM Express • Daewoo FastEx • Pakistan Post • Rider • Swyft Logistics • Tranzo • CouriersNext • DigiDokaan • Dastaq • Alfa Courier • Next Step • Oshi Courier • Smartlane • Stallion • XPS World Wide Express • BarqXpress • Asan Express • Lume Courier • Deshi Express (Bridge) • Rocket Courier • Logikea • Bouraq COD • Fardar Express • eCourier • MXC • PentaExpress • Fly Courier • Dakia • Camel Courier • DoDeliver • Active Courier • RS Courier • Swift Post • Shaheen Delivery • TSC Courier • Same Day Delivery • AH&amp;L Logistics • Lama Logistics • RadEx Logistics • City Courier • CityLine Couriers • CourierX • Speedaf Express • NK Fulfilment • Trust Courier Logistic • Dot Express • Bykea Delivery • QWQER Pakistan — 66 courier companies in one dashboard. •&nbsp;</span></div></div>
 </footer>
-<a class="wa-float" href="https://wa.me/4917660019583" aria-label="WhatsApp">💬</a>
+<a class="wa-sticky" id="waSticky" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%207-day%20free%20trial" aria-label="WhatsApp 7 day free trial">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L5 29l7.3-1.9c1.2.5 2.4.8 3.7.8 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.6 1.6-2.3 1.6-.6.1-1.3.3-4.4-.9-3.7-1.5-6.1-5.3-6.3-5.5-.2-.2-1.5-2-1.5-3.9s1-2.7 1.3-3.1c.3-.4.8-.5 1-.5h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.7 1.3c.3.1.5.2.6.4 0 .1 0 .8-.3 1.5z"/></svg>
+7 day free</a>
 <script>
 (function(){
-  var bar=document.getElementById('progress');
-  var stages=[].slice.call(document.querySelectorAll('[data-stage]'));
-  var ticking=false;
-  function clamp(v){return Math.max(0,Math.min(1,v))}
-  function update(){
-    ticking=false;
-    var max=document.documentElement.scrollHeight-innerHeight;
-    bar.style.width=(max>0?(scrollY/max)*100:0)+'%';
-    stages.forEach(function(stage){
-      var r=stage.getBoundingClientRect();
-      var p=clamp((innerHeight-r.top)/(innerHeight+r.height));
-      var core=stage.querySelector('.core');
-      var tilt=(p-.5)*16;
-      core.style.transform='translate(-50%,-50%) rotateY('+tilt+'deg) rotateX('+(-tilt*.5)+'deg)';
-      stage.querySelectorAll('[data-tile]').forEach(function(el,i){
-        var d=el.getAttribute('data-tile').split(',').map(Number);
-        var local=clamp((p-.16)*2.4-i*.035);
-        var spread=(1-local)*42;
-        el.style.opacity=local;
-        el.style.transform='translate('+(d[0]*spread)+'px,'+(d[1]*spread-(p-.5)*36)+'px) rotateY('+(d[0]*(1-local)*42)+'deg) rotateX('+(-d[1]*(1-local)*30)+'deg) scale('+(.82+local*.18)+')';
-      });
-      stage.querySelectorAll('.ring').forEach(function(ring,i){
-        ring.style.transform='translate(-50%,-50%) rotateX(58deg) rotateZ('+((p*90)*(i?-1:1))+'deg)';
-      });
-    });
-  }
-  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
-  addEventListener('resize',update);
-  update();
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-  },{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+var bar=document.getElementById('progress');
+var menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',function(){nav.classList.toggle('open')});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A')nav.classList.remove('open')});
+/* duplicate logo strip for seamless drift */
+var strip=document.getElementById('stripTrack');strip.innerHTML+=strip.innerHTML;
+/* hero scroll tilt + flow cards */
+var stage=document.getElementById('heroStage'),phone=document.getElementById('heroPhone');
+var cards=[].slice.call(stage.querySelectorAll('.flow-card'));
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function onScroll(){
+var max=document.documentElement.scrollHeight-innerHeight;
+bar.style.width=(max>0?(scrollY/max)*100:0)+'%';
+var r=stage.getBoundingClientRect();
+var p=clamp((innerHeight-r.top)/(innerHeight+r.height));
+var tilt=(p-.5)*30;
+phone.style.transform='translate(-50%,-50%) rotateY('+(-18+tilt)+'deg) rotateX('+(6-tilt*.25)+'deg)';
+cards.forEach(function(c,i){
+var local=clamp(p*1.6-i*.08);
+c.style.opacity=local;
+c.style.transform='translateY('+((1-local)*36-(p-.5)*30)+'px) scale('+(.85+local*.15)+')';
+});
+mapScroll();
+}
+var ticking=false;
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
+addEventListener('resize',onScroll);
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+/* counters */
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+if(!e.isIntersecting)return;cio.unobserve(e.target);
+var target=+e.target.getAttribute('data-count'),start=null;
+function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/1200);e.target.textContent=Math.round(target*p);if(p<1)requestAnimationFrame(step)}
+requestAnimationFrame(step);
+})},{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+/* Pakistan map */
+var cities=[
+{name:'Karachi',x:118,y:398,orders:1840,delivered:86,cod:5520000},
+{name:'Hyderabad',x:140,y:368,orders:640,delivered:84,cod:1792000},
+{name:'Multan',x:205,y:300,orders:780,delivered:85,cod:2184000},
+{name:'Faisalabad',x:238,y:222,orders:920,delivered:87,cod:2760000},
+{name:'Lahore',x:282,y:205,orders:1650,delivered:88,cod:4950000},
+{name:'Gujranwala',x:272,y:178,orders:590,delivered:86,cod:1652000},
+{name:'Rawalpindi',x:252,y:132,orders:710,delivered:87,cod:2059000},
+{name:'Islamabad',x:246,y:118,orders:830,delivered:89,cod:2490000},
+{name:'Peshawar',x:205,y:105,orders:660,delivered:83,cod:1848000},
+{name:'Quetta',x:105,y:265,orders:430,delivered:82,cod:1204000}
+];
+var NS='http://www.w3.org/2000/svg';
+var linesG=document.getElementById('cityLines'),dotsG=document.getElementById('cityDots');
+cities.forEach(function(c,i){
+var line=document.createElementNS(NS,'path');
+line.setAttribute('d','M'+c.x+' '+c.y+' Q '+((c.x+205)/2)+' '+((c.y+235)/2-26)+' 205 235');
+line.setAttribute('class','city-line');line.id='line'+i;linesG.appendChild(line);
+var dot=document.createElementNS(NS,'circle');
+dot.setAttribute('cx',c.x);dot.setAttribute('cy',c.y);dot.setAttribute('r',6);dot.setAttribute('class','city-dot');dot.id='dot'+i;dotsG.appendChild(dot);
+var label=document.createElementNS(NS,'text');
+label.setAttribute('x',c.x+10);label.setAttribute('y',c.y+4);label.setAttribute('class','city-label');label.textContent=c.name;dotsG.appendChild(label);
+});
+var activeCity=-1;
+function fmt(n){return n.toLocaleString('en-PK')}
+function setCity(i){
+if(i===activeCity)return;activeCity=i;var c=cities[i];
+cities.forEach(function(_,j){
+document.getElementById('dot'+j).classList.toggle('active',j===i);
+document.getElementById('dot'+j).setAttribute('r',j===i?9:6);
+document.getElementById('line'+j).classList.toggle('active',j===i);
+});
+document.getElementById('cityName').textContent=c.name;
+document.getElementById('cityOrders').textContent=fmt(c.orders);
+document.getElementById('cityDelivered').textContent=c.delivered+'%';
+document.getElementById('cityCod').textContent='Rs '+(c.cod/100000).toFixed(1)+' lakh';
+document.getElementById('liveFeed').innerHTML='<b>Demo live feed:</b> '+c.name+' — '+fmt(c.orders)+' sample orders booked today, '+c.delivered+'% delivered.';
+}
+var mapSection=document.getElementById('map');
+function mapScroll(){
+var r=mapSection.getBoundingClientRect();
+var p=clamp((innerHeight*.75-r.top)/(r.height));
+setCity(Math.min(cities.length-1,Math.floor(p*cities.length)));
+}
+setCity(0);
+/* calculator */
+function calc(){
+var orders=+document.getElementById('rOrders').value;
+var cod=+document.getElementById('rCod').value;
+var ret=+document.getElementById('rReturn').value;
+document.getElementById('oOrders').textContent=fmt(orders);
+document.getElementById('oCod').textContent='Rs '+fmt(cod);
+document.getElementById('oReturn').textContent=ret+'%';
+var booked=orders*cod,returns=Math.round(orders*ret/100);
+document.getElementById('cBooked').textContent='Rs '+fmt(booked);
+document.getElementById('cDelivered').textContent='Rs '+fmt(Math.round(booked*(100-ret)/100));
+document.getElementById('cReturns').textContent=fmt(returns);
+document.getElementById('cStuck').textContent='Rs '+fmt(returns*cod);
+}
+['rOrders','rCod','rReturn'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+calc();
+/* return simulation */
+var simData=[
+{cls:'alert',html:'<b>⚠ Problem order</b><br>Order #1042 — customer phone not answered.'},
+{cls:'alert',html:'<b>🔔 Tracker Bhai alert</b><br>Order #1042 needs attention today.'},
+{cls:'',html:'<b>💬 WhatsApp sent</b><br>“Assalam-o-Alaikum, your parcel is with the courier. Please confirm your address.”'},
+{cls:'',html:'<b>Customer reply</b><br>“Yes, I am home. Please deliver today.”'},
+{cls:'good',html:'<b>✓ Delivered</b><br>Order #1042 delivered. Sale saved.'}
+];
+var simStep=0;
+function renderSim(){
+var box=document.getElementById('simMessages');box.innerHTML='';
+for(var i=0;i<simStep;i++){var d=document.createElement('div');d.className='sim-msg '+simData[i].cls;d.innerHTML=simData[i].html;box.appendChild(d)}
+if(simStep===0)box.innerHTML='<div class="sim-msg">Tap <b>Next step</b> to start the demo.</div>';
+[].slice.call(document.querySelectorAll('#simSteps .sim-step')).forEach(function(el,i){el.classList.toggle('active',i===simStep-1)});
+document.getElementById('simNext').textContent=simStep>=simData.length?'Demo complete ✓':'Next step';
+}
+document.getElementById('simNext').addEventListener('click',function(){if(simStep<simData.length)simStep++;renderSim()});
+document.getElementById('simReset').addEventListener('click',function(){simStep=0;renderSim()});
+renderSim();
+/* sticky button hide while video visible */
+var wa=document.getElementById('waSticky');
+var vio=new IntersectionObserver(function(es){es.forEach(function(e){wa.classList.toggle('hide',e.isIntersecting)})},{threshold:.35});
+vio.observe(document.getElementById('videoPhone'));
+onScroll();
 })();
 </script>
 </body>
