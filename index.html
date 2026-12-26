@@ -80,6 +80,16 @@ h2{font-size:clamp(30px,4.6vw,50px);line-height:1.1;font-weight:950;letter-spaci
 .plan ul{list-style:none;margin:20px 0 26px;display:grid;gap:11px;color:var(--muted);font-size:15px}
 .plan li::before{content:"✓ ";color:var(--green);font-weight:900}
 .plan .btn{margin-top:auto;text-align:center}
+.install-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.install-card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:28px;padding:30px}
+.install-card .ic{font-size:34px}.install-card h3{font-size:26px;margin:12px 0 8px}.install-card>p{color:var(--muted);line-height:1.6}
+.install-steps{list-style:none;counter-reset:install-step;margin:24px 0;display:grid;gap:15px}
+.install-steps li{counter-increment:install-step;display:flex;gap:13px;align-items:flex-start;color:#eafff2;line-height:1.55}
+.install-steps li::before{content:counter(install-step);flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),var(--deep));font-weight:900}
+.install-note{color:var(--muted);font-size:14px;line-height:1.6;margin-top:16px}
+.blocked-box{margin-top:18px;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.55);border-radius:24px;padding:26px}
+.blocked-box h3{font-size:22px;margin-bottom:10px}.blocked-box p{color:#fde68a;line-height:1.65}
+.blocked-path{display:inline-block;margin:14px 0;padding:11px 15px;border-radius:14px;background:rgba(0,0,0,.28);color:#fff;font-weight:800;line-height:1.5}
 details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-top:12px}
 summary{font-weight:800;cursor:pointer;font-size:16px}
 details p{color:var(--muted);line-height:1.65;margin-top:10px;font-size:15px}
@@ -100,7 +110,7 @@ footer a{color:#86efac;font-weight:700;text-decoration:none}
   .logo-chip{width:104px;height:72px;padding:9px}
   .c2,.c6{left:24%}.c3,.c7{right:24%}
   .core{width:178px;padding:20px 14px}.core img{width:66px;height:66px}
-  .split,.steps,.plans{grid-template-columns:1fr}
+  .split,.steps,.plans,.install-grid{grid-template-columns:1fr}
   section{padding:60px 0}
 }
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.reveal{transition:none;opacity:1;transform:none}}
@@ -112,7 +122,7 @@ footer a{color:#86efac;font-weight:700;text-decoration:none}
   <img src="logo.webp" alt="Tracker Bhai logo">
   <div class="brand">Tracker <span>Bhai</span></div>
   <nav>
-    <a href="#service">Service</a><a href="#couriers">Couriers</a><a href="#video">Video</a><a href="#packages">Packages</a>
+    <a href="#service">Service</a><a href="#couriers">Couriers</a><a href="#video">Video</a><a href="#packages">Packages</a><a href="#install">Install</a>
     <a class="btn btn-ghost" href="https://www.trackerbhai.site">Login</a>
   </nav>
 </header>
@@ -210,6 +220,48 @@ footer a{color:#86efac;font-weight:700;text-decoration:none}
         <ul><li>Everything in COD Only</li><li>Everything in Video Only</li><li>Unlimited orders, 66 couriers</li><li>Alerts, accounts and posting</li><li>One app for the whole shop</li></ul>
         <a class="btn btn-gold" href="https://wa.me/4917660019583?text=Hello%2C%20I%20want%20the%20All-in-One%20package%20Rs%208%2C000">Choose All-in-One</a>
       </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <span class="eyebrow">Install Guide</span>
+    <h2>Install Tracker Bhai<br>on your phone.</h2>
+    <p class="lead">Choose your phone below. Android users install the app file. iPhone users add Tracker Bhai to the Home Screen from Safari.</p>
+    <div class="install-grid">
+      <div class="install-card reveal">
+        <div class="ic">🤖</div>
+        <h3>Android</h3>
+        <p>Install the Tracker Bhai Android app in less than a minute.</p>
+        <ol class="install-steps">
+          <li><span>Tap <strong>Download Android app</strong>.</span></li>
+          <li><span>Open the downloaded <strong>tracker-bhai.apk</strong> file.</span></li>
+          <li><span>If Android asks, allow <strong>Install unknown apps</strong> for your browser.</span></li>
+          <li><span>Tap <strong>Install</strong>. If Play Protect asks, tap <strong>Install anyway</strong>.</span></li>
+          <li><span>Open Tracker Bhai and sign in.</span></li>
+        </ol>
+        <a class="btn btn-wa" href="https://www.trackerbhai.site/downloads/tracker-bhai.apk">Download Android app</a>
+        <p class="install-note">Install only from trackerbhai.site. Small updates arrive inside the app, so you do not need to install again for every update.</p>
+      </div>
+      <div class="install-card reveal">
+        <div class="ic">🍎</div>
+        <h3>iPhone</h3>
+        <p>Add Tracker Bhai to your Home Screen. It opens like an app.</p>
+        <ol class="install-steps">
+          <li><span>Open <strong>www.trackerbhai.site</strong> in <strong>Safari</strong>.</span></li>
+          <li><span>Tap the <strong>Share</strong> button at the bottom.</span></li>
+          <li><span>Choose <strong>Add to Home Screen</strong>.</span></li>
+          <li><span>Tap <strong>Add</strong>.</span></li>
+          <li><span>Open Tracker Bhai from your Home Screen and sign in.</span></li>
+        </ol>
+        <a class="btn btn-ghost" href="https://www.trackerbhai.site/">Open Tracker Bhai</a>
+        <p class="install-note">Use Safari for this step. Chrome on iPhone may not show Add to Home Screen in the same way.</p>
+      </div>
+    </div>
+    <div class="blocked-box reveal">
+      <h3>⚠ Samsung says “Unknown app blocked”?</h3>
+      <p>This is Samsung Auto Blocker. It blocks apps installed outside the Play Store or Galaxy Store. Turn it off only for the installation, then turn it back on.</p>
+      <span class="blocked-path">Settings → Security and privacy → Auto Blocker → Off</span>
+      <p>Install Tracker Bhai from trackerbhai.site, open the app once, then go back to the same setting and turn <strong>Auto Blocker On</strong> again.</p>
     </div>
   </section>
 
