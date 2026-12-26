@@ -93,6 +93,11 @@ h2{font-size:clamp(30px,4.6vw,50px);line-height:1.1;font-weight:950;letter-spaci
 details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-top:12px}
 summary{font-weight:800;cursor:pointer;font-size:16px}
 details p{color:var(--muted);line-height:1.65;margin-top:10px;font-size:15px}
+.demo-video{text-align:center}
+.demo-video .lead{margin:0 auto}
+.video-frame{max-width:430px;margin:38px auto 0;padding:12px;border-radius:36px;background:linear-gradient(160deg,rgba(34,197,94,.28),rgba(255,255,255,.05));border:1px solid rgba(134,239,172,.45);box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.video-frame video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:27px;background:#000}
+.demo-note{color:var(--muted);font-size:14px;margin-top:18px}
 .cta{text-align:center;background:linear-gradient(160deg,rgba(34,197,94,.2),rgba(255,255,255,.04));border:1px solid rgba(134,239,172,.4);border-radius:34px;padding:56px 28px}
 .cta .lead{margin:0 auto}
 footer{border-top:1px solid var(--line);padding:44px 20px 90px;text-align:center;color:var(--muted);font-size:14px;line-height:2}
@@ -285,6 +290,19 @@ footer a{color:#86efac;font-weight:700;text-decoration:none}
         <a class="btn btn-ghost" href="tools.html">Free tools</a>
       </div>
     </div>
+  </section>
+
+  <section id="demo" class="demo-video">
+    <span class="eyebrow">Dashboard Demo</span>
+    <h2>See Tracker Bhai<br>in action.</h2>
+    <p class="lead">Watch the dashboard, orders, tracking, return alerts, repeat customers, reports and notifications explained step by step.</p>
+    <div class="video-frame reveal">
+      <video controls playsinline preload="metadata" poster="tracker-bhai-dashboard-demo-cover.jpg">
+        <source src="tracker-bhai-dashboard-demo.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <p class="demo-note">Demo data only. No real customer information is shown.</p>
   </section>
 </main>
 <footer>
