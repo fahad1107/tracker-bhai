@@ -23,6 +23,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-seri
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--gold));z-index:60}
 header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:14px 20px;background:rgba(4,21,14,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header img{width:44px;height:44px;border-radius:12px}
+.brand-link{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;cursor:pointer}
 .brand{font-size:22px;font-weight:900;letter-spacing:-.4px}.brand span{color:var(--green)}
 header nav{margin-left:auto;display:flex;gap:10px;align-items:center}
 header nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px}
@@ -124,8 +125,10 @@ footer a{color:#86efac;font-weight:700;text-decoration:none}
 <body>
 <div id="progress"></div>
 <header>
-  <img src="logo.webp" alt="Tracker Bhai logo">
-  <div class="brand">Tracker <span>Bhai</span></div>
+  <a class="brand-link" href="/" aria-label="Tracker Bhai home">
+    <img src="logo.webp" alt="Tracker Bhai logo">
+    <div class="brand">Tracker <span>Bhai</span></div>
+  </a>
   <nav>
     <a href="#service">Service</a><a href="#couriers">Couriers</a><a href="#video">Video</a><a href="#packages">Packages</a><a href="#install">Install</a>
     <a class="btn btn-ghost" href="https://www.trackerbhai.site">Login</a>
