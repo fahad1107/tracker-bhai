@@ -5,8 +5,7 @@
 - Setup: seller keeps the courier account; API credentials are added in the secure Admin panel and profile, pickup, service, cities and orders are discovered automatically where the API provides them.
 - Paste booking: select company, paste WhatsApp order detail, name/mobile/address fill; seller enters order number, COD amount and weight. Weak address is warned once.
 - COD truth: transferred money is counted only from actual company, invoice/CPR or Admin payment records. Missing payment data is labelled data not received; unreconciled figures are labelled data mismatch.
-- Pricing: Video Only Rs 3,000/month; COD Only Rs 5,000/month unlimited orders; All-in-One Rs 8,000/month. 7-day free trial.
-- Video posting follows each platform approval and rules; public posting is not guaranteed before approval.
+- Pricing: COD Unlimited Rs 5,000/month unlimited orders. 7-day free trial.
 - Website: https://trackerbhai.site/
 - Courier guides: https://trackerbhai.site/guides.html
 - Comparison: https://trackerbhai.site/compare.html
