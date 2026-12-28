@@ -6,6 +6,7 @@
 - Paste booking: select company, paste WhatsApp order detail, name/mobile/address fill; seller enters order number, COD amount and weight. Weak address is warned once.
 - COD truth: transferred money is counted only from actual company, invoice/CPR or Admin payment records. Missing payment data is labelled data not received; unreconciled figures are labelled data mismatch.
 - Pricing: COD Unlimited Rs 5,000/month unlimited orders. 7-day free trial.
+- Business Bhai (coming soon inside Tracker Bhai): stock/inventory management, sale, POS (point of sale), purchase, hisaab (customer/supplier dues), profit & loss report, Import Your Data from PDF/CSV/Excel, and courier booking — attached with Tracker Bhai COD orders in one app. Detail: https://wa.me/923068188579
 - Website: https://trackerbhai.site/
 - Courier guides: https://trackerbhai.site/guides.html
 - Comparison: https://trackerbhai.site/compare.html
