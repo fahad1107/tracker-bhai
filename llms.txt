@@ -49,3 +49,4 @@ courier tracking app Pakistan, COD order tracking Pakistan, parcel tracking Paki
 - Reseller ke customer ko slip par kis ka naam aayega? Reseller sale par invoice aur slip par sirf reseller brand aata hai, shop owner ki detail nahi, taake customer ko order reseller ki taraf se lagay.
 - Profit sahi kaise pata chalega? Business Profit sale, returns, product cost, delivery income, actual courier charges, other income, expense aur tax ko alag alag dikha kar net profit nikalta hai. Cost missing ho to warning bhi aati hai, guess profit nahi banta.
 - Shuru kaise karun? WhatsApp +92 306 8188579 par message karein. 7-day free trial ke liye setup hamari team karegi; aap apna courier account rakhtay hain aur API secure tareeqay se add hoti hai.
+- Meet TrackerBhai 2.0 Business Bhai: https://trackerbhai.site/business-bhai-tracker-bhai-2-0.html — COD tracking software Pakistan, courier booking, COD reconciliation, POS, stock, udhaar khata aur profit-loss ek app mein.
